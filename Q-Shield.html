@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Q-SHIELD | Cyber Safety Challenge</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#020807;
+    --panel:#06110e;
+    --panel2:#091713;
+    --green:#39ff72;
+    --green2:#16c957;
+    --cyan:#00d9ff;
+    --yellow:#ffd52e;
+    --red:#ff3151;
+    --blue:#35aaff;
+    --text:#d5f5df;
+    --muted:#668777;
+    --border:#123b29;
+}
+
+body{
+    background:
+        radial-gradient(circle at 70% 20%,rgba(0,255,100,.06),transparent 30%),
+        radial-gradient(circle at 20% 80%,rgba(0,200,255,.04),transparent 25%),
+        #020807;
+
+    color:var(--text);
+    font-family:
+        "Courier New",
+        Consolas,
+        monospace;
+
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* SCANLINES */
+
+body:after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255,255,255,.015) 0px,
+            rgba(255,255,255,.015) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+    z-index:999;
+}
+
+/* LAYOUT */
+
+.app{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:220px;
+    min-height:100vh;
+    background:
+        linear-gradient(
+            90deg,
+            #020807 0%,
+            #06120e 100%
+        );
+
+    border-right:1px solid #1c5a39;
+    padding:22px 15px;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    z-index:20;
+}
+
+.logo{
+    color:var(--green);
+    font-size:25px;
+    font-weight:bold;
+    letter-spacing:3px;
+    text-shadow:0 0 15px rgba(57,255,114,.5);
+}
+
+.logo span{
+    color:#d9ffe5;
+}
+
+.logo-small{
+    color:#477d61;
+    font-size:9px;
+    letter-spacing:3px;
+    margin-top:4px;
+}
+
+/* PROFILE */
+
+.profile{
+    margin-top:35px;
+    border-bottom:1px solid #123c29;
+    padding-bottom:20px;
+}
+
+.avatar{
+    width:42px;
+    height:42px;
+    border:2px solid var(--green);
+    background:#0b2418;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--green);
+    font-size:20px;
+    font-weight:bold;
+    clip-path:polygon(
+        25% 5%,75% 5%,
+        100% 30%,100% 70%,
+        75% 95%,25% 95%,
+        0 70%,0 30%
+    );
+}
+
+.profile-name{
+    margin-top:10px;
+    color:white;
+    font-size:12px;
+}
+
+.profile-role{
+    color:#5c8d70;
+    font-size:9px;
+    letter-spacing:1px;
+    margin-top:4px;
+}
+
+/* NAV */
+
+.nav-title{
+    color:#426e55;
+    font-size:9px;
+    letter-spacing:3px;
+    margin:25px 0 10px;
+}
+
+.nav-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    width:100%;
+    padding:12px 9px;
+
+    color:#639879;
+    font-size:11px;
+
+    border-left:2px solid transparent;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.nav-item:hover{
+    color:var(--green);
+    background:rgba(57,255,114,.04);
+    border-left-color:var(--green);
+}
+
+.nav-item.active{
+    color:var(--green);
+    background:
+        linear-gradient(
+            90deg,
+            rgba(57,255,114,.12),
+            transparent
+        );
+    border-left-color:var(--green);
+}
+
+.nav-icon{
+    width:15px;
+    text-align:center;
+}
+
+.badge{
+    margin-left:auto;
+    background:var(--red);
+    color:white;
+    padding:2px 5px;
+    font-size:8px;
+}
+
+/* SIDEBAR BOTTOM */
+
+.system-status{
+    position:absolute;
+    bottom:20px;
+    left:15px;
+    right:15px;
+    border-top:1px solid #143b28;
+    padding-top:15px;
+    color:#3e7653;
+    font-size:8px;
+    letter-spacing:1px;
+}
+
+.status-dot{
+    display:inline-block;
+    width:6px;
+    height:6px;
+    background:var(--green);
+    box-shadow:0 0 10px var(--green);
+    border-radius:50%;
+    margin-right:6px;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:220px;
+    width:calc(100% - 220px);
+    min-height:100vh;
+    padding:22px 28px 50px;
+}
+
+/* TOP BAR */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.page-title{
+    font-size:25px;
+    letter-spacing:3px;
+    color:#e5fff0;
+    text-shadow:0 0 10px rgba(57,255,114,.2);
+}
+
+.page-subtitle{
+    color:#426e55;
+    font-size:8px;
+    letter-spacing:3px;
+    margin-top:5px;
+}
+
+.live{
+    color:var(--green);
+    font-size:9px;
+    text-align:right;
+}
+
+.live span{
+    color:#517f65;
+}
+
+/* PANELS */
+
+.panel{
+    background:
+        linear-gradient(
+            135deg,
+            rgba(6,20,15,.96),
+            rgba(3,11,8,.98)
+        );
+
+    border:1px solid var(--border);
+    position:relative;
+    padding:20px;
+    box-shadow:
+        inset 0 0 30px rgba(0,255,100,.015);
+}
+
+/* CORNER LINES */
+
+.panel:before,
+.panel:after{
+    content:"";
+    position:absolute;
+    width:17px;
+    height:17px;
+    border-color:var(--green);
+    border-style:solid;
+    opacity:.8;
+}
+
+.panel:before{
+    left:-1px;
+    top:-1px;
+    border-width:2px 0 0 2px;
+}
+
+.panel:after{
+    right:-1px;
+    bottom:-1px;
+    border-width:0 2px 2px 0;
+}
+
+.panel-title{
+    color:#629a75;
+    font-size:10px;
+    letter-spacing:3px;
+    margin-bottom:18px;
+}
+
+.panel-title:before{
+    content:"◆ ";
+    color:var(--green);
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.stat{
+    min-height:100px;
+}
+
+.stat-label{
+    color:#4e805f;
+    font-size:8px;
+    letter-spacing:3px;
+}
+
+.stat-value{
+    margin-top:13px;
+    font-size:35px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.green{
+    color:var(--green);
+    text-shadow:0 0 12px rgba(57,255,114,.3);
+}
+
+.red{
+    color:var(--red);
+    text-shadow:0 0 12px rgba(255,49,81,.3);
+}
+
+.yellow{
+    color:var(--yellow);
+    text-shadow:0 0 12px rgba(255,213,46,.3);
+}
+
+.blue{
+    color:var(--blue);
+    text-shadow:0 0 12px rgba(53,170,255,.3);
+}
+
+/* DASHBOARD GRID */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:15px;
+}
+
+/* GAUGE */
+
+.gauge-panel{
+    min-height:310px;
+}
+
+.gauge-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:220px;
+    position:relative;
+}
+
+.gauge{
+    width:175px;
+    height:175px;
+
+    border-radius:50%;
+
+    background:
+        conic-gradient(
+            from 220deg,
+            var(--red) 0deg,
+            var(--yellow) 65deg,
+            var(--green) 140deg,
+            #12321f 140deg 360deg
+        );
+
+    position:relative;
+
+    transform:rotate(0deg);
+
+    box-shadow:
+        0 0 25px rgba(57,255,114,.12);
+}
+
+.gauge:before{
+    content:"";
+    position:absolute;
+    inset:12px;
+    background:#06100c;
+    border-radius:50%;
+}
+
+.gauge-center{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    z-index:2;
+}
+
+.gauge-number{
+    font-size:42px;
+    color:var(--yellow);
+    font-weight:bold;
+}
+
+.gauge-label{
+    font-size:8px;
+    color:#527c62;
+    letter-spacing:3px;
+}
+
+.severity{
+    border:1px solid #6c2c27;
+    color:#e78c49;
+    padding:10px;
+    text-align:center;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+/* SECURITY BUTTON */
+
+.security-button{
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+
+    background:transparent;
+    border:1px solid var(--red);
+
+    color:#d44d62;
+
+    font-family:inherit;
+    letter-spacing:3px;
+
+    cursor:pointer;
+}
+
+.security-button:hover{
+    background:rgba(255,49,81,.1);
+    box-shadow:0 0 20px rgba(255,49,81,.1);
+}
+
+/* RISK FUSION */
+
+.risk-row{
+    margin:16px 0;
+}
+
+.risk-head{
+    display:flex;
+    justify-content:space-between;
+
+    color:#598767;
+    font-size:9px;
+}
+
+.risk-value{
+    color:var(--green);
+}
+
+.progress{
+    height:5px;
+    background:#10251a;
+    margin-top:7px;
+}
+
+.progress-fill{
+    height:100%;
+    width:50%;
+    background:var(--green);
+    box-shadow:0 0 10px rgba(57,255,114,.4);
+}
+
+.progress-red{
+    background:var(--red);
+}
+
+.progress-yellow{
+    background:var(--yellow);
+}
+
+.progress-blue{
+    background:var(--blue);
+}
+
+/* ALERT */
+
+.alert{
+    margin-top:15px;
+    padding:17px 20px;
+
+    border:1px solid #4c2428;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,40,50,.08),
+            transparent
+        );
+}
+
+.alert-title{
+    color:#e76d3d;
+    font-size:12px;
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
+
+.alert p{
+    color:#795b56;
+    font-size:14px;
+    line-height:1.7;
+    margin:10px 0;
+}
+
+/* Larger text inside the phishing threat box */
+.alert-title{
+    color:#e76d3d;
+    font-size:15px;
+    letter-spacing:3px;
+    margin-bottom:14px;
+}
+
+.threat-meta{
+    font-size:11px;
+    line-height:1.8;
+}
+
+.phishing-reset-row{
+    display:flex;
+    justify-content:flex-end;
+    margin:22px 0 15px;
+}
+
+.quit-reset{
+    padding:10px 18px;
+    background:#160b0b;
+    border:1px solid #e76d3d;
+    color:#ff9a78;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+.quit-reset:hover{
+    background:rgba(231,109,61,.12);
+    border-color:#ff9a78;
+    box-shadow:0 0 14px rgba(231,109,61,.18);
+}
+
+.quit-reset.final-reset{
+    border-color:var(--green);
+    color:var(--green);
+    background:#081812;
+}
+
+.quit-reset.final-reset:hover{
+    background:rgba(57,255,114,.1);
+    box-shadow:0 0 14px rgba(57,255,114,.18);
+}
+
+/* BEHAVIOR */
+
+.behavior{
+    margin-top:15px;
+}
+
+.behavior-line{
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    overflow:hidden;
+}
+
+.bit{
+    width:10px;
+    height:10px;
+    transform:rotate(45deg);
+    background:var(--green);
+    box-shadow:0 0 8px rgba(57,255,114,.3);
+}
+
+.bit.red{
+    background:var(--red);
+}
+
+.bit.yellow{
+    background:var(--yellow);
+}
+
+.bit.blue{
+    background:var(--blue);
+}
+
+.behavior-label{
+    text-align:center;
+    color:#466d56;
+    font-size:8px;
+    letter-spacing:3px;
+}
+
+/* CONTENT PAGES */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* CHALLENGE CARDS */
+
+.challenge-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.challenge-card{
+    min-height:180px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.challenge-card:hover{
+    border-color:var(--green);
+    transform:translateY(-2px);
+}
+
+.challenge-icon{
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.challenge-title{
+    color:var(--green);
+    letter-spacing:2px;
+    font-size:14px;
+}
+
+.challenge-description{
+    color:#638b72;
+    font-size:10px;
+    line-height:1.8;
+    margin-top:10px;
+}
+
+/* PHISHING CHALLENGE */
+
+.phishing-question{
+    margin-top:20px;
+    color:#d9ffe6;
+    font-size:17px;
+    line-height:1.6;
+    letter-spacing:.3px;
+}
+
+.phishing-score{
+    margin-top:18px;
+    color:var(--yellow);
+    font-size:12px;
+    letter-spacing:2px;
+    text-align:right;
+}
+
+
+/* PHISHING LEVEL SYSTEM */
+
+.phishing-level-bar{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.level-badge{
+    padding:8px 12px;
+    border:1px solid #17452d;
+    color:#4f8062;
+    background:#07130e;
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+.level-badge.active{
+    color:var(--green);
+    border-color:var(--green);
+    box-shadow:0 0 12px rgba(57,255,114,.12);
+}
+
+.level-badge.completed{
+    color:var(--cyan);
+    border-color:var(--cyan);
+}
+
+.level-badge.completed-good{
+    color:var(--cyan);
+    border-color:var(--cyan);
+    background:rgba(0,210,255,.06);
+}
+
+.level-badge.completed-bad{
+    color:#ff657b;
+    border-color:#ff3d55;
+    background:rgba(255,40,50,.07);
+    box-shadow:0 0 12px rgba(255,40,50,.10);
+}
+
+.level-badge.locked{
+    color:#4b5f55;
+    border-color:#182b21;
+}
+
+.threat-meta{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    color:#638b72;
+    font-size:9px;
+    letter-spacing:1px;
+    margin-bottom:10px;
+}
+
+.level-intro{
+    border:1px solid #17452d;
+    background:rgba(57,255,114,.025);
+    padding:13px 15px;
+    margin-bottom:15px;
+    color:#79a98a;
+    font-size:10px;
+    line-height:1.8;
+}
+
+.level-complete{
+    margin-top:18px;
+    padding:18px;
+    border:1px solid var(--green);
+    background:rgba(57,255,114,.04);
+}
+
+.level-complete-title{
+    color:var(--green);
+    font-size:14px;
+    letter-spacing:2px;
+    margin-bottom:8px;
+}
+
+.level-complete-text{
+    color:#7eaa8e;
+    font-size:10px;
+    line-height:1.8;
+}
+
+.level-start-screen{
+    text-align:center;
+    padding:25px 10px;
+}
+
+.level-start-screen h3{
+    color:var(--green);
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
+
+.level-start-screen p{
+    color:#719a80;
+    font-size:10px;
+    line-height:1.9;
+}
+
+/* SECURITY QUIZ LEVEL SYSTEM */
+.quiz-level-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.quiz-level-badge{padding:8px 12px;border:1px solid #17452d;color:#4f8062;background:#07130e;font-size:9px;letter-spacing:2px;}
+.quiz-level-badge.active{color:var(--green);border-color:var(--green);box-shadow:0 0 12px rgba(57,255,114,.12);}
+.quiz-level-badge.completed{color:var(--cyan);border-color:var(--cyan);}
+.quiz-level-badge.completed-good{color:var(--cyan);border-color:var(--cyan);background:rgba(0,210,255,.06);}
+.quiz-level-badge.completed-bad{color:#ff657b;border-color:#ff3d55;background:rgba(255,40,50,.07);box-shadow:0 0 12px rgba(255,40,50,.10);}
+.quiz-level-badge.locked{color:#4b5f55;border-color:#182b21;}
+.quiz-level-intro{border:1px solid #17452d;background:rgba(57,255,114,.025);padding:13px 15px;margin-bottom:15px;color:#79a98a;font-size:10px;line-height:1.8;}
+.quiz-level-complete{margin-top:18px;padding:18px;border:1px solid var(--green);background:rgba(57,255,114,.04);}
+.quiz-level-complete-title{color:var(--green);font-size:14px;letter-spacing:2px;margin-bottom:8px;}
+.quiz-level-complete-text{color:#7eaa8e;font-size:10px;line-height:1.8;}
+.quiz-start-screen{text-align:center;padding:25px 10px;}
+.quiz-start-screen h3{color:var(--green);letter-spacing:3px;margin-bottom:12px;}
+.quiz-start-screen p{color:#719a80;font-size:10px;line-height:1.9;}
+
+/* QUIZ */
+
+.question{
+    color:#d9ffe6;
+    font-size:17px;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+.option{
+    display:block;
+    width:100%;
+    margin:8px 0;
+    padding:13px;
+
+    background:#081812;
+    border:1px solid #17452d;
+
+    color:#83b593;
+
+    text-align:left;
+    font-family:inherit;
+
+    cursor:pointer;
+}
+
+.option:hover{
+    color:var(--green);
+    border-color:var(--green);
+    background:#0c2118;
+}
+
+button{
+    font-family:inherit;
+}
+
+.action{
+    margin-top:15px;
+    padding:12px 18px;
+
+    background:#0b2618;
+    border:1px solid var(--green);
+
+    color:var(--green);
+
+    cursor:pointer;
+    letter-spacing:1px;
+}
+
+.action:hover{
+    background:rgba(57,255,114,.1);
+}
+
+/* INPUT */
+
+.input{
+    width:100%;
+    padding:14px;
+
+    background:#020807;
+    border:1px solid #19452e;
+
+    color:var(--green);
+
+    font-family:inherit;
+
+    outline:none;
+}
+
+.input:focus{
+    border-color:var(--green);
+    box-shadow:0 0 15px rgba(57,255,114,.08);
+}
+
+/* RESULT */
+
+.result{
+    margin-top:18px;
+    padding:15px;
+
+    border:1px solid #173e2b;
+
+    color:#78a88a;
+
+    line-height:1.8;
+}
+
+.result.success{
+    border-color:var(--green);
+    color:var(--green);
+}
+
+.result.danger{
+    border-color:var(--red);
+    color:#ff657b;
+}
+
+/* REPORT */
+
+.report-score{
+    font-size:65px;
+    color:var(--green);
+    text-shadow:0 0 20px rgba(57,255,114,.25);
+}
+
+.rank{
+    color:var(--yellow);
+    font-size:15px;
+    letter-spacing:3px;
+}
+
+.report-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+
+    .sidebar{
+        width:180px;
+    }
+
+    .main{
+        margin-left:180px;
+        width:calc(100% - 180px);
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        min-height:auto;
+        height:auto;
+    }
+
+    .app{
+        display:block;
+    }
+
+    .main{
+        margin-left:0;
+        width:100%;
+        padding:15px;
+    }
+
+    .sidebar{
+        display:none;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .challenge-grid{
+        grid-template-columns:1fr;
+    }
+
+    .report-grid{
+        grid-template-columns:1fr;
+    }
+
+    .page-title{
+        font-size:18px;
+    }
+}
+
+footer {
+    margin-top: 25px;
+    padding: 28px 15px;
+    text-align: center;
+
+    border-top: 1px solid #17452d;
+
+    color: #6fa985;
+
+    font-size: 18px;
+    line-height: 2;
+    letter-spacing: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(57,255,114,.04),
+        transparent
+    );
+}
+
+footer div:first-child {
+    color: #39ff72;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-shadow: 0 0 12px rgba(57,255,114,.35);
+}
+
+.simulation-tag{display:inline-block;margin-left:8px;padding:3px 7px;border:1px solid #d5a33c;border-radius:4px;color:#d5a33c;font-size:9px;letter-spacing:1px;vertical-align:middle;}
+.demo-note{margin:12px 0;padding:12px;border:1px dashed #d5a33c;color:#d5a33c;font-size:12px;line-height:1.7;}
+.progress-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;}
+.progress-tile{padding:14px;border:1px solid #17452d;background:rgba(57,255,114,.035);}
+.progress-tile .tile-label{font-size:10px;letter-spacing:1px;color:#6fa985;}
+.progress-tile .tile-value{font-size:22px;color:#39ff72;margin-top:6px;}
+@media(max-width:700px){.progress-summary{grid-template-columns:1fr;}}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        Q-<span>SHIELD</span>
+    </div>
+
+    <div class="logo-small">
+        CYBER SAFETY PLATFORM
+    </div>
+
+    <div class="profile">
+
+        <div class="avatar">
+            H
+        </div>
+
+        <div class="profile-name">
+            QUANTUM SHADOW
+        </div>
+
+        <div class="profile-role">
+            STUDENT • EXHIBITION MODE
+        </div>
+
+    </div>
+
+    <div class="nav-title">
+        NAVIGATION
+    </div>
+
+    <div class="nav-item active"
+         onclick="openPage('dashboard',this)">
+        <span class="nav-icon">◉</span>
+        Home
+    </div>
+
+    <div class="nav-item"
+         onclick="openPhishingLevel()">
+        <span class="nav-icon">✉</span>
+        Phishing Inbox
+        <span class="badge">5 LVL</span>
+    </div>
+<div class="nav-item"
+         onclick="openPage('scanner',this)">
+        <span class="nav-icon">ϟ</span>
+        URL Scanner
+    </div>
+
+    <div class="nav-item"
+         onclick="openPage('quiz',this)">
+        <span class="nav-icon">◉</span>
+        Security Quiz
+        <span class="badge">NEW</span>
+    </div>
+
+    <div class="nav-item"
+         onclick="openPage('terminal',this)">
+        <span class="nav-icon">▶</span>
+        Live Terminal
+    </div>
+
+    <div class="nav-title">
+        ACCOUNT
+    </div>
+
+    <div class="nav-item"
+         onclick="resetAll()">
+        <span class="nav-icon">○</span>
+        Reset Session
+    </div>
+
+    <div class="system-status">
+        <span class="status-dot"></span>
+        QUANTUM ENGINE ACTIVE
+        <br><br>
+        SYSTEM STATUS: SECURE
+    </div>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+        <div>
+            <div class="page-title">
+                STUDENT CYBER SAFETY PORTAL
+            </div>
+
+            <div class="page-subtitle">
+                CYBER SAFETY TRAINING DASHBOARD
+            </div>
+        </div>
+
+        <div class="live">
+            ● LOCAL TRAINING PORTAL
+            <br>
+            <span id="clock"></span>
+        </div>
+
+    </div>
+
+
+<!-- ================================================= -->
+<!-- DASHBOARD -->
+<!-- ================================================= -->
+
+<div id="dashboard" class="page active">
+
+    <div class="panel" id="leaderboardPanel">
+        <div class="panel-title">PERFORMANCE &amp; RECORDS <span class="simulation-tag">LOCAL RECORDS</span></div>
+        <div class="demo-note">Use a nickname. Age ranges are collected for the challenge entry but are not displayed publicly. Records stay in this browser unless exported; backup files may contain participant data, so keep them private.</div>
+        <div class="progress-summary" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="progress-tile"><div class="tile-label">PARTICIPANTS</div><div id="participantsMetric" class="tile-value">0</div></div>
+          <div class="progress-tile"><div class="tile-label">CHALLENGE ATTEMPTS</div><div id="attemptsMetric" class="tile-value">0</div></div>
+          <div class="progress-tile"><div class="tile-label">LEVEL RECORDS</div><div id="completedRecordsMetric" class="tile-value">0</div></div>
+        </div>
+        <div class="panel-title" style="margin-top:18px">OVERALL PODIUM</div>
+        <div id="overallPodium" class="progress-summary" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="demo-note">Complete both challenge types to appear on the combined ranking.</div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0">
+          <input id="rankingSearch" type="search" placeholder="Search participant nickname…" oninput="renderLeaderboard()" style="flex:1;min-width:180px;background:#07120f;color:#d5f5df;border:1px solid #24553b;padding:10px;border-radius:5px">
+          <select id="rankingFilter" onchange="renderLeaderboard()" style="background:#07120f;color:#d5f5df;border:1px solid #24553b;padding:10px;border-radius:5px"><option value="all">All rankings</option><option value="top">Top 3 podium focus</option><option value="recent">Recently completed</option></select>
+          <button class="action" onclick="showRankingRules()">HOW RANKINGS WORK</button>
+        </div>
+        <div class="progress-summary" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="progress-tile"><div class="tile-label">PHISHING</div><div id="rankPhishing" class="tile-value" style="font-size:14px">No records yet</div></div>
+          <div class="progress-tile"><div class="tile-label">SECURITY QUIZ</div><div id="rankQuiz" class="tile-value" style="font-size:14px">No records yet</div></div>
+          <div class="progress-tile"><div class="tile-label">COMBINED</div><div id="rankCombined" class="tile-value" style="font-size:14px">No records yet</div></div>
+        </div>
+        <details style="margin-top:14px;border-top:1px solid rgba(90,160,120,.25);padding-top:10px">
+          <summary style="cursor:pointer;color:#8fb8a2;font-size:12px;letter-spacing:1px">RECORD TRANSFER OPTIONS</summary>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="action" onclick="exportQShieldRecords()">EXPORT RECORDS</button><button class="action" onclick="document.getElementById('recordsImport').click()">IMPORT RECORDS</button><input id="recordsImport" type="file" accept=".json,application/json" style="display:none" onchange="importQShieldRecords(event)"></div>
+          <div id="recordsStatus" style="font-size:12px;color:#6fa985;margin-top:10px"></div>
+        </details>
+    </div>
+
+    <div class="panel">
+        <div class="panel-title">TRAINING GUIDANCE</div>
+        <p style="color:#9cb3c9;line-height:1.8;font-size:13px;">Your progress and accuracy are calculated from your answers in the phishing and security quiz challenges. Use the URL Scanner to check suspicious URL patterns locally. None of these features monitors your device or accounts.</p>
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- PHISHING -->
+<!-- ================================================= -->
+
+<div id="phishing" class="page">
+
+    <div class="panel">
+
+        <div class="panel-title">
+            PHISHING INBOX • QUANTUM SHADOW CHALLENGE
+        </div>
+
+        <div class="phishing-level-bar" id="phishingLevelBar"></div>
+
+        <div id="phishingStartScreen" class="level-start-screen">
+            <h3 id="phishingStartTitle">PHISHING TRAINING LEVEL 1</h3>
+            <p id="phishingStartText">
+                Complete 5 security checks based on one simulated threat message.<br>
+                Each level introduces a completely different phishing scenario.
+            </p>
+            <button class="action" onclick="startCurrentPhishingLevel()">
+                START LEVEL 1 →
+            </button>
+        </div>
+
+        <div id="phishingChallenge" style="display:none;">
+            <div id="phishingTimer" class="demo-note">Elapsed: 0s</div>
+
+            <div class="level-intro" id="phishingLevelIntro"></div>
+
+            <div class="alert">
+
+                <div class="alert-title" id="phishingAlertTitle">
+                    ⚠ SUSPICIOUS MESSAGE DETECTED
+                </div>
+
+                <div class="threat-meta">
+                    <span id="phishingFrom"></span>
+                    <span id="phishingSubject"></span>
+                </div>
+
+                <p id="phishingThreatMessage"></p>
+
+            </div>
+
+            <div class="phishing-question" id="phishingQuestion"></div>
+
+            <div id="phishingOptions"></div>
+
+            <div id="phishingResult" class="result"></div>
+
+            <button id="nextPhishing" class="action"
+                    onclick="nextPhishingQuestion()"
+                    style="display:none;">
+                NEXT SECURITY CHECK →
+            </button>
+
+            <div id="phishingScore" class="phishing-score">
+                LEVEL SCORE: 0 / 5
+            </div>
+
+        </div>
+
+        <div id="phishingLevelComplete" class="level-complete" style="display:none;">
+            <div class="level-complete-title" id="phishingCompleteTitle"></div>
+            <div class="level-complete-text" id="phishingCompleteText"></div>
+            <button id="nextPhishingLevel" class="action"
+                    onclick="startNextPhishingLevel()"
+                    style="display:none;">
+                START NEXT LEVEL →
+            </button>
+        </div>
+
+        <div id="phishingResetRow" class="phishing-reset-row" style="display:none;">
+            <button id="phishingQuitReset" class="quit-reset" onclick="resetPhishingChallenge()">
+                I QUIT!!
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- URL SCANNER -->
+<!-- ================================================= -->
+
+<div id="scanner" class="page">
+
+    <div class="panel">
+
+        <div class="panel-title">
+            URL SAFETY SCANNER
+        </div>
+
+        <p style="color:#648c72;font-size:10px;margin-bottom:15px;">
+            Enter a URL for a detailed local security check. Q-SHIELD analyzes the URL structure and common phishing indicators without sending the URL anywhere.
+        </p>
+
+        <input
+            id="urlInput"
+            class="input"
+            placeholder="https://example.com"
+        >
+
+        <button class="action"
+                onclick="scanURL()">
+            SCAN URL
+        </button>
+
+        <div id="urlScanStatus" style="display:none;margin-top:14px;color:#39ff72;font-size:12px;letter-spacing:1px;">
+            ◉ RUNNING LOCAL SECURITY ANALYSIS...
+        </div>
+
+        <div id="urlResult"
+             class="result">
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- SECURITY QUIZ -->
+<!-- ================================================= -->
+
+<div id="quiz" class="page">
+
+    <div class="panel">
+
+        <div class="panel-title">
+            SECURITY QUIZ • QUANTUM SHADOW TRAINING
+        </div>
+
+        <div class="quiz-level-bar" id="quizLevelBar"></div>
+
+        <div id="quizStartScreen" class="quiz-start-screen">
+            <h3 id="quizStartTitle">SECURITY QUIZ LEVEL 1</h3>
+            <p>Complete 5 cybersecurity questions in each level.<br>Every level teaches a different modern security principle.</p>
+            <button class="action" onclick="startCurrentQuizLevel()">START LEVEL 1 →</button>
+        </div>
+
+        <div id="quizChallenge" style="display:none;">
+            <div id="quizTimer" class="demo-note">Elapsed: 0s</div>
+            <div class="quiz-level-intro" id="quizLevelIntro"></div>
+            <div id="quizQuestion" class="question"></div>
+            <div id="quizOptions"></div>
+            <div id="quizResult" class="result"></div>
+            <button id="nextQuestion" class="action" onclick="nextQuestion()" style="display:none;">NEXT QUESTION →</button>
+            <div id="quizScore" class="phishing-score">LEVEL SCORE: 0 / 5</div>
+        </div>
+
+        <div id="quizLevelComplete" class="quiz-level-complete" style="display:none;">
+            <div class="quiz-level-complete-title" id="quizCompleteTitle"></div>
+            <div class="quiz-level-complete-text" id="quizCompleteText"></div>
+            <button id="nextQuizLevel" class="action" onclick="startNextQuizLevel()" style="display:none;">START NEXT LEVEL →</button>
+        </div>
+
+        <div id="quizResetRow" class="phishing-reset-row" style="display:none;">
+            <button id="quizQuitReset" class="quit-reset" onclick="resetSecurityQuiz()">I QUIT!!</button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- TERMINAL -->
+<!-- ================================================= -->
+
+<div id="terminal" class="page">
+
+    <div class="panel">
+        <div class="demo-note">Educational command sandbox: commands are processed by Q-SHIELD in this page only. It does not execute operating-system commands or inspect your device.</div>
+
+        <div class="panel-title">
+            Q-SHIELD EDUCATIONAL TERMINAL
+        </div>
+
+        <div id="terminalOutput" style="color:#48ff78;line-height:1.8;font-size:12px;white-space:pre-wrap;max-height:340px;overflow-y:auto;padding:12px;background:#030806;border:1px solid #153a23;border-radius:6px;" aria-live="polite">Q-SHIELD SANDBOX READY\nType help to view available educational commands.\n</div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+            <input id="terminalInput" class="input" placeholder="Enter command (e.g. help)" autocomplete="off" spellcheck="false" style="flex:1;" aria-label="Terminal command">
+            <button class="action" onclick="runTerminalCommand()">RUN</button>
+        </div>
+        <p style="font-size:11px;color:#648c72;margin-top:10px;">Commands: help, clear, status, scan &lt;url&gt;, tips, history</p>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <div>Q-SHIELD • QUANTUM SHADOW</div>
+    <div>CYBER SAFETY CHALLENGE • THINK BEFORE YOU CLICK</div>
+    <div>IT EXHIBITION PROJECT
+
+</div>
+
+</footer>
+
+</main>
+
+</div>
+
+
+<script>
+
+/* ================= CLOCK ================= */
+
+function updateClock(){
+
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString();
+
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+
+/* ================= PAGE NAVIGATION ================= */
+
+function openPage(id,element){
+
+    document.querySelectorAll(".page")
+        .forEach(page=>{
+            page.classList.remove("active");
+        });
+
+    document.getElementById(id)
+        .classList.add("active");
+
+    document.querySelectorAll(".nav-item")
+        .forEach(item=>{
+            item.classList.remove("active");
+        });
+
+    if(element){
+        element.classList.add("active");
+    }
+
+    window.scrollTo(0,0);
+}
+
+
+/* ================= PHISHING LEVEL CHALLENGE ================= */
+
+const phishingLevels = [
+
+    {
+        level:1,
+        title:"LEVEL 1 • URGENT ACCOUNT VERIFICATION",
+        intro:"Threat type: credential phishing. The attacker is trying to create panic and steal your login information.",
+        from:"FROM: security-alert@example.invalid",
+        subject:"SUBJECT: URGENT ACCOUNT VERIFICATION",
+        message:"\"Your account will be blocked in 10 minutes. Click the link below immediately and enter your password.\"",
+        questions:[
+            {
+                q:"QUESTION 1 / 5 — What should you do first when you receive this message?",
+                options:["Click the link immediately before checking whether the message is genuine","Verify the message independently","Reply with your password","Forward it to everyone"],
+                answer:1,
+                explanation:"Phishing messages often create urgency. Verify through an official website, app, or trusted contact instead of using the message link."
+            },
+            {
+                q:"QUESTION 2 / 5 — Which clue is a strong phishing warning sign?",
+                options:["A normal greeting","A familiar company logo shown in the message header and account branding","Threatening urgency and a request for credentials","A short email"],
+                answer:2,
+                explanation:"Urgency, threats, and requests for passwords or OTPs are common phishing indicators."
+            },
+            {
+                q:"QUESTION 3 / 5 — Where should you verify an account security alert?",
+                options:["Use the link inside the suspicious email before checking the destination independently","Open the official app or type the official website yourself","Ask the sender for their password","Click every link to compare them"],
+                answer:1,
+                explanation:"Use a trusted route that you already know instead of a link supplied by a suspicious message."
+            },
+            {
+                q:"QUESTION 4 / 5 — What information should you never give through a suspicious message?",
+                options:["Your favourite colour","A public school event date mentioned in the message for general information","Passwords, OTPs, or banking credentials","A general greeting"],
+                answer:2,
+                explanation:"Passwords, OTPs, PINs, and banking credentials are sensitive information and should not be shared through suspicious messages."
+            },
+            {
+                q:"QUESTION 5 / 5 — What is the safest action after identifying a phishing message?",
+                options:["Report it and delete it","Reply angrily to the sender","Send it to random friends","Save the password in the message"],
+                answer:0,
+                explanation:"Report the suspicious message using the appropriate reporting option, then delete it without interacting with its links or attachments."
+            }
+        ]
+    },
+
+    {
+        level:2,
+        title:"LEVEL 2 • DELIVERY PAYMENT TRAP",
+        intro:"Threat type: delivery scam. The attacker uses a fake parcel problem and a payment request to steal financial information.",
+        from:"FROM: delivery-update@parcel-alert.example.invalid",
+        subject:"SUBJECT: PAYMENT REQUIRED FOR YOUR PARCEL",
+        message:"\"Your package is on hold because of a ₹49 delivery fee. Pay within 30 minutes to avoid return. Use the secure payment link below.\"",
+        questions:[
+            {
+                q:"QUESTION 1 / 5 — What is the biggest warning sign in this delivery message?",
+                options:["It mentions a package","It creates a short deadline and demands payment","It uses the word delivery when describing the parcel and payment request","It says thank you"],
+                answer:1,
+                explanation:"A sudden payment demand combined with a short deadline is a major warning sign. Scammers use pressure to stop people from checking the claim."
+            },
+            {
+                q:"QUESTION 2 / 5 — What should you do if you were not expecting a parcel?",
+                options:["Pay the fee quickly","Use the message link to track it","Check your real order history through the official shopping app or website","Send your card details to the sender immediately to confirm the delivery recipient"],
+                answer:2,
+                explanation:"Check your genuine order history using an app or website you open yourself. Do not trust tracking or payment links supplied by an unexpected message."
+            },
+            {
+                q:"QUESTION 3 / 5 — Which information should never be entered into an unverified payment page?",
+                options:["A favourite food","Card number, CVV, PIN or OTP","A delivery colour preference mentioned as part of the parcel information","A public nickname"],
+                answer:1,
+                explanation:"Financial credentials such as card details, PINs and OTPs are highly sensitive. An unverified page may be designed to steal them."
+            },
+            {
+                q:"QUESTION 4 / 5 — Why might a tiny fee still be dangerous?",
+                options:["Small payments are always safe","The fee proves the message is genuine because it asks for only a small amount and uses a familiar payment-style request","The attacker may be using a small charge to collect payment details or push a fake payment page","Small fees cannot involve scams"],
+                answer:2,
+                explanation:"The amount does not determine whether a message is safe. A small charge can be used as bait to collect card information or direct victims to a fake payment page."
+            },
+            {
+                q:"QUESTION 5 / 5 — What is the safest way to check a delivery problem?",
+                options:["Call the number in the message","Open the official courier or shopping app yourself","Reply with your address and OTP so the courier can confirm the delivery","Click the payment button"],
+                answer:1,
+                explanation:"Open the official courier or shopping service yourself and check the parcel status there. This avoids trusting contact details supplied by the suspicious message."
+            }
+        ]
+    },
+
+    {
+        level:3,
+        title:"LEVEL 3 • SOCIAL MEDIA ACCOUNT LOCK",
+        intro:"Threat type: social-media impersonation. The attacker pretends to be platform support and tries to steal your login or recovery code.",
+        from:"FROM: support-team@social-check.example.invalid",
+        subject:"SUBJECT: YOUR ACCOUNT WILL BE LOCKED",
+        message:"\"We detected unusual activity on your account. To prevent permanent suspension, confirm your password and 6-digit recovery code using the verification page today.\"",
+        questions:[
+            {
+                q:"QUESTION 1 / 5 — What makes this message suspicious?",
+                options:["It mentions an account","It asks for a password and recovery code under threat of suspension","It contains a greeting","It mentions unusual activity as part of the account-security message"],
+                answer:1,
+                explanation:"A demand for passwords or recovery codes, especially under threat of suspension, is a strong sign of credential theft."
+            },
+            {
+                q:"QUESTION 2 / 5 — What should you do if you are worried about the account?",
+                options:["Use the verification page in the message before checking the account through an official app","Open the social platform's official app yourself and check security notifications","Send the recovery code to support","Reply asking for a faster link"],
+                answer:1,
+                explanation:"Open the official app or website yourself and inspect the account's security area. Do not use a verification link supplied by a suspicious message."
+            },
+            {
+                q:"QUESTION 3 / 5 — Which code should you keep private?",
+                options:["A public username","A recovery or authentication code","A public profile name that other people can already see on the account","A general emoji"],
+                answer:1,
+                explanation:"Recovery and authentication codes are security credentials. Anyone asking you to reveal them may be attempting to take over the account."
+            },
+            {
+                q:"QUESTION 4 / 5 — What is impersonation in phishing?",
+                options:["Making your profile private as the main response to the suspicious support message","Pretending to be a trusted person or company to gain your trust","Changing a profile picture","Posting a normal update"],
+                answer:1,
+                explanation:"Impersonation is when an attacker pretends to be a trusted organization, friend, teacher or support team to make a target take an unsafe action."
+            },
+            {
+                q:"QUESTION 5 / 5 — After confirming the message is fake, what should you do?",
+                options:["Report the account/message and remove it","Share it with your password","Continue the conversation","Send your recovery code as proof that you are the real account owner"],
+                answer:0,
+                explanation:"Report the suspicious account or message through the platform's reporting tools and avoid further interaction."
+            }
+        ]
+    },
+
+    {
+        level:4,
+        title:"LEVEL 4 • SCHOOL ACCOUNT SECURITY ALERT",
+        intro:"Threat type: school-account phishing. The attacker tries to steal a student's school login by pretending to be an administrator.",
+        from:"FROM: it-admin@school-security.example.invalid",
+        subject:"SUBJECT: STUDENT ACCOUNT PASSWORD RESET",
+        message:"\"The school IT department is upgrading security. All students must confirm their current password and reset it through the attached portal before tonight, or access to school services will be disabled.\"",
+        questions:[
+            {
+                q:"QUESTION 1 / 5 — Which part of the message should make you suspicious?",
+                options:["It mentions school services as part of the password-reset announcement","It asks students to enter their current password into a message-linked portal","It mentions security","It says students"],
+                answer:1,
+                explanation:"A message asking you to enter your existing password into a supplied portal can be a credential-harvesting attempt. Verify the request through a trusted school channel."
+            },
+            {
+                q:"QUESTION 2 / 5 — How should you verify a school IT announcement?",
+                options:["Use the link in the email","Contact the school IT department through a known official channel","Reply with your password","Ask the suspicious sender for identification before deciding whether to trust the message"],
+                answer:1,
+                explanation:"Use a known official school website, office contact, teacher or IT department channel. Do not rely on contact information provided by the suspicious message."
+            },
+            {
+                q:"QUESTION 3 / 5 — Why is password reuse especially dangerous?",
+                options:["It makes passwords prettier","One leaked password may give attackers access to other accounts","It makes the internet slower as a possible result of using the same password again","It prevents updates"],
+                answer:1,
+                explanation:"If the same password is reused, a breach of one service can expose other accounts. Unique passwords reduce this chain reaction."
+            },
+            {
+                q:"QUESTION 4 / 5 — What is a safer password-reset method?",
+                options:["Use a reset link from an unexpected email before checking the official school portal yourself","Open the official school portal yourself and use its normal password-reset process","Send your old password to IT","Post the password in a class group"],
+                answer:1,
+                explanation:"Start from a trusted official portal and use its normal recovery process. This helps avoid fake login pages created by attackers."
+            },
+            {
+                q:"QUESTION 5 / 5 — What should you do with a suspicious school email?",
+                options:["Report it to the appropriate school/IT authority","Delete it without telling anyone","Forward it with your login details","Click its attachments to investigate the message and see what information they contain"],
+                answer:0,
+                explanation:"Report suspected phishing to the appropriate school or IT authority so it can be investigated and other students can be warned."
+            }
+        ]
+    },
+
+    {
+        level:5,
+        title:"LEVEL 5 • QR PAYMENT AMBUSH",
+        intro:"Threat type: QR-code and payment phishing. The attacker uses a fake refund message to trick you into scanning a QR code or approving a payment.",
+        from:"FROM: refund-help@payments-check.example.invalid",
+        subject:"SUBJECT: REFUND READY — SCAN TO RECEIVE MONEY",
+        message:"\"Your refund of ₹2,450 is ready. Scan the QR code below and approve the request to receive the money. Complete it within 5 minutes or the refund will expire.\"",
+        questions:[
+            {
+                q:"QUESTION 1 / 5 — Why is the QR-code instruction suspicious?",
+                options:["QR codes are always dangerous regardless of who created them or what the code actually contains","The message pressures you to scan and approve a transaction to receive a refund","Refunds never exist","The message contains a number"],
+                answer:1,
+                explanation:"A refund normally should not require you to blindly approve an unexpected payment request. Pressure plus a QR code is a strong reason to stop and verify."
+            },
+            {
+                q:"QUESTION 2 / 5 — What should you do before scanning an unexpected payment QR code?",
+                options:["Scan it immediately","Verify the refund through the official bank or payment app","Ask the sender for your OTP","Turn off your phone security so the payment or refund process can continue without interference"],
+                answer:1,
+                explanation:"Check the transaction or refund through the official bank or payment app yourself. Do not let a suspicious message control the payment process."
+            },
+            {
+                q:"QUESTION 3 / 5 — What is an important QR-payment safety rule?",
+                options:["Scanning a QR code can only receive money and cannot be connected to a payment approval request","Review what the payment app is asking you to approve before confirming","Always enter your PIN in a message","Approve every collect request"],
+                answer:1,
+                explanation:"A QR code can lead to a payment or request rather than simply receiving money. Always read the payment app's screen and confirm who will receive money before approving."
+            },
+            {
+                q:"QUESTION 4 / 5 — If a stranger asks for your UPI PIN to process a refund, what should you do?",
+                options:["Share it privately","Never share the UPI PIN","Send it after checking the logo","Give only half the PIN"],
+                answer:1,
+                explanation:"A UPI PIN is used to authorize transactions and must remain secret. Never share it with another person, even if they claim to be support staff."
+            },
+            {
+                q:"QUESTION 5 / 5 — What is the safest response to this refund message?",
+                options:["Scan the QR code before the timer ends so the refund request can be completed quickly","Verify the refund independently and report the suspicious message if necessary","Reply with your UPI PIN","Forward it to friends"],
+                answer:1,
+                explanation:"Ignore the pressure, verify the refund independently through a trusted payment channel, and report the suspicious message if appropriate."
+            }
+        ]
+    }
+];
+
+let phishingLevel = 0;
+let phishingIndex = 0;
+let phishingScoreValue = 0;
+let completedPhishingLevels = 0;
+
+function renderPhishingLevels(){
+    const bar = document.getElementById("phishingLevelBar");
+    bar.innerHTML = "";
+
+    phishingLevels.forEach((level,index)=>{
+        const badge = document.createElement("div");
+        badge.className = "level-badge";
+
+        if(index < completedPhishingLevels){
+            const score = phishingLevelResults[index] ?? 0;
+            const wrong = 5 - score;
+            badge.classList.add(wrong >= 4 ? "completed-bad" : "completed-good");
+            badge.textContent = (wrong >= 4 ? "✗" : "✓") + " LEVEL " + level.level;
+        }else if(index === phishingLevel){
+            badge.classList.add("active");
+            badge.textContent = "LEVEL " + level.level;
+        }else{
+            badge.classList.add("locked");
+            badge.textContent = "🔒 LEVEL " + level.level;
+        }
+
+        bar.appendChild(badge);
+    });
+}
+
+function openPhishingLevel(){
+    openPage("phishing", document.querySelector('[onclick="openPage(\'phishing\',this)"]'));
+    renderPhishingLevels();
+}
+
+const QSHIELD_RECORDS_KEY="qshield_leaderboard_records_v1";
+let qshieldRecords=[]; let activeParticipant=null; let activeChallengeType=null; let challengeStartTime=0; let challengeTimerInterval=null;
+function participantGate(type){
+  const overlay=document.getElementById("qshieldParticipantOverlay");
+  const nameInput=document.getElementById("qshieldParticipantName");
+  const ageInput=document.getElementById("qshieldParticipantAge");
+  const error=document.getElementById("qshieldParticipantError");
+  if(!overlay||!nameInput||!ageInput)return false;
+  nameInput.value=activeParticipant?.nickname||""; ageInput.value=activeParticipant?.ageRange||""; error.textContent="";
+  overlay.style.display="flex"; nameInput.focus();
+  return false; // modal submit begins challenge asynchronously
+}
+function beginRegisteredChallenge(){
+  const nickname=document.getElementById("qshieldParticipantName").value.trim().slice(0,24);
+  const ageRange=document.getElementById("qshieldParticipantAge").value;
+  const error=document.getElementById("qshieldParticipantError");
+  if(!nickname){error.textContent="Please enter a name or nickname.";return;}
+  if(!["10-12","13-15","16-17","18+"].includes(ageRange)){error.textContent="Please select an age range.";return;}
+  activeParticipant={nickname,ageRange};activeChallengeType=activeChallengeTypePending;challengeStartTime=Date.now();
+  if(challengeTimerInterval)clearInterval(challengeTimerInterval);
+  challengeTimerInterval=setInterval(()=>{const el=document.getElementById(activeChallengeType+"Timer");if(el&&challengeStartTime)el.textContent="Elapsed: "+Math.floor((Date.now()-challengeStartTime)/1000)+" seconds";},1000);
+  document.getElementById("qshieldParticipantOverlay").style.display="none";
+  if(activeChallengeType==="phishing")launchPhishingAfterRegistration();else launchQuizAfterRegistration();
+}
+let activeChallengeTypePending=null;
+function participantGate(type){activeChallengeTypePending=type;const overlay=document.getElementById("qshieldParticipantOverlay");const nameInput=document.getElementById("qshieldParticipantName");const ageInput=document.getElementById("qshieldParticipantAge");const error=document.getElementById("qshieldParticipantError");if(!overlay)return false;nameInput.value=activeParticipant?.nickname||"";ageInput.value=activeParticipant?.ageRange||"";error.textContent="";overlay.style.display="flex";nameInput.focus();return false;}
+function launchPhishingAfterRegistration(){phishingIndex=0;phishingScoreValue=0;document.getElementById("phishingResetRow").style.display="flex";setPhishingResetButton();document.getElementById("phishingStartScreen").style.display="none";document.getElementById("phishingLevelComplete").style.display="none";document.getElementById("phishingChallenge").style.display="block";showPhishingQuestion();}
+function launchQuizAfterRegistration(){document.getElementById("quizStartScreen").style.display="none";document.getElementById("quizLevelComplete").style.display="none";document.getElementById("quizChallenge").style.display="block";document.getElementById("quizResetRow").style.display="flex";setQuizResetButton();showQuestion();saveQShieldProgress();}
+function saveLeaderboard(){try{localStorage.setItem(QSHIELD_RECORDS_KEY,JSON.stringify(qshieldRecords));}catch(e){document.getElementById("recordsStatus").textContent="Local saving unavailable. Export your records to keep a backup.";}}
+function recordChallenge(type,score){if(!activeParticipant||!challengeStartTime)return;const duration=Math.max(0,Math.round((Date.now()-challengeStartTime)/1000));qshieldRecords.push({nickname:activeParticipant.nickname,ageRange:activeParticipant.ageRange,type,level:type==="phishing"?phishingLevel+1:quizLevel+1,score,maxScore:5,duration,completedAt:new Date().toISOString()});challengeStartTime=0;if(challengeTimerInterval){clearInterval(challengeTimerInterval);challengeTimerInterval=null;}saveLeaderboard();renderLeaderboard();}
+function renderLeaderboard(){
+ const safe=(v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const search=(document.getElementById('rankingSearch')?.value||'').trim().toLowerCase();
+ const filter=document.getElementById('rankingFilter')?.value||'all';
+ const uniqueParticipants=new Set(qshieldRecords.map(r=>r.nickname.toLowerCase()));
+ const setMetric=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ setMetric('participantsMetric',uniqueParticipants.size);setMetric('attemptsMetric',qshieldRecords.length);setMetric('completedRecordsMetric',qshieldRecords.length);
+ function grouped(type){const by={};qshieldRecords.filter(r=>r.type===type).forEach(r=>{const key=r.nickname.toLowerCase();if(!by[key])by[key]={nickname:r.nickname,score:0,time:0,levels:0,records:[]};by[key].score+=r.score;by[key].time+=r.duration;by[key].levels++;by[key].records.push(r);});return Object.values(by).sort((a,b)=>b.score-a.score||a.time-b.time);}
+ function detailsFor(r){return `<div style="margin:8px 0 4px;padding:8px;border-left:2px solid #397b57;color:#9cb3c9;font-size:12px;line-height:1.65">${r.records.slice().sort((a,b)=>String(a.completedAt||'').localeCompare(String(b.completedAt||''))).map(x=>`<div>Level ${x.level}: ${x.score}/5 points · ${x.duration}s · ${safe(x.completedAt?new Date(x.completedAt).toLocaleString():'Date unavailable')}</div>`).join('')}</div>`;}
+ function htmlList(rows){let filtered=rows.filter(r=>!search||r.nickname.toLowerCase().includes(search));if(filter==='top')filtered=filtered.slice(0,3);if(filter==='recent')filtered=filtered.slice().sort((a,b)=>Math.max(...a.records.map(x=>Date.parse(x.completedAt||0)||0))-Math.max(...b.records.map(x=>Date.parse(x.completedAt||0)||0))).reverse();return filtered.length?filtered.slice(0,10).map((r,i)=>`<details style="margin:5px 0;padding:5px 7px;border-bottom:1px solid rgba(90,160,120,.18)"><summary style="cursor:pointer;color:#b6d9c4"><b>${i+1}. ${safe(r.nickname)}</b> — ${r.score} pts · ${r.time}s (${r.levels} levels)</summary>${detailsFor(r)}</details>`).join(''):'No matching records';}
+ const p=grouped('phishing'),q=grouped('quiz');document.getElementById('rankPhishing').innerHTML=htmlList(p);document.getElementById('rankQuiz').innerHTML=htmlList(q);
+ const combined={};qshieldRecords.forEach(r=>{const key=r.nickname.toLowerCase();if(!combined[key])combined[key]={nickname:r.nickname,score:0,time:0,levels:0,types:new Set(),records:[]};combined[key].score+=r.score;combined[key].time+=r.duration;combined[key].levels++;combined[key].types.add(r.type);combined[key].records.push(r);});const c=Object.values(combined).filter(r=>r.types.has('phishing')&&r.types.has('quiz')).sort((a,b)=>b.score-a.score||a.time-b.time);
+ document.getElementById('rankCombined').innerHTML=htmlList(c);
+ const podium=document.getElementById('overallPodium');if(podium){const podiumRows=c.filter(r=>!search||r.nickname.toLowerCase().includes(search)).slice(0,3);podium.innerHTML=podiumRows.length?podiumRows.map((r,i)=>`<div class="progress-tile" style="text-align:center"><div class="tile-label">${['🥇 1ST','🥈 2ND','🥉 3RD'][i]}</div><div class="tile-value" style="font-size:15px">${safe(r.nickname)}</div><div style="color:#9cb3c9;font-size:12px">${r.score} pts · ${r.time}s</div></div>`).join(''):'<div class="demo-note">No matching combined-ranking participants yet.</div>';}
+}
+function showRankingRules(){alert('Rankings are based on accumulated points. Higher scores rank first; total completion time breaks ties. Combined ranking requires at least one recorded level in each challenge type. Participant detail rows show their recorded level scores and times.');}
+
+function exportQShieldRecords(){const data={format:"Q-SHIELD backup",version:1,records:qshieldRecords,trainingProgress:(()=>{try{return JSON.parse(localStorage.getItem(QSHIELD_STORAGE_KEY)||"null");}catch(e){return null;}})()};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download="qshield_records_backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function importQShieldRecords(event){const f=event.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||!Array.isArray(d.records)||d.records.length>10000||!d.records.every(r=>r&&typeof r.nickname==='string'&&r.nickname.trim().length>0&&r.nickname.length<=24&&['phishing','quiz'].includes(r.type)&&Number.isInteger(r.level)&&r.level>=1&&r.level<=5&&Number.isInteger(r.score)&&r.score>=0&&r.score<=5&&Number.isInteger(r.duration)&&r.duration>=0&&(r.completedAt===undefined||typeof r.completedAt==='string'))){throw new Error('Invalid records file');}const key=r=>[r.nickname.trim().toLowerCase(),r.type,r.level,r.score,r.duration,r.completedAt||''].join('|');const known=new Set(qshieldRecords.map(key));const additions=d.records.filter(r=>{const k=key(r);if(known.has(k))return false;known.add(k);return true;});qshieldRecords=qshieldRecords.concat(additions);saveLeaderboard();if(d.trainingProgress&&d.trainingProgress.version===2){localStorage.setItem(QSHIELD_STORAGE_KEY,JSON.stringify(d.trainingProgress));}renderLeaderboard();document.getElementById('recordsStatus').textContent=additions.length+' new records imported'+(d.trainingProgress?' and training progress restored. Reloading to apply progress.':' . Export again to create a merged backup.');if(d.trainingProgress&&d.trainingProgress.version===2)setTimeout(()=>location.reload(),700);}catch(e){alert('Could not import: invalid or unsupported Q-SHIELD file.');}event.target.value='';};reader.readAsText(f);}
+function loadLeaderboard(){try{const d=JSON.parse(localStorage.getItem(QSHIELD_RECORDS_KEY)||'[]');if(Array.isArray(d))qshieldRecords=d.filter(r=>r&&typeof r.nickname==='string'&&['phishing','quiz'].includes(r.type)&&Number.isInteger(r.score)&&r.score>=0&&r.score<=5&&Number.isInteger(r.duration)&&r.duration>=0);}catch(e){qshieldRecords=[];}renderLeaderboard();}
+
+function startCurrentPhishingLevel(){
+    if(!participantGate("phishing"))return;
+    document.getElementById("phishingChallenge").style.display = "block";
+
+    renderPhishingLevels();
+    showPhishingQuestion();
+    saveQShieldProgress();
+}
+
+function setPhishingResetButton(){
+    const button = document.getElementById("phishingQuitReset");
+    if(!button) return;
+
+    if(completedPhishingLevels >= phishingLevels.length){
+        button.textContent = "RESET";
+        button.classList.add("final-reset");
+    }else{
+        button.textContent = "I QUIT!!";
+        button.classList.remove("final-reset");
+    }
+}
+
+function resetPhishingChallenge(){
+    phishingLevel = 0;
+    phishingIndex = 0;
+    phishingScoreValue = 0;
+    completedPhishingLevels = 0;
+    phishingLevelResults = [null,null,null,null,null];
+
+    document.getElementById("phishingStartScreen").style.display = "block";
+    document.getElementById("phishingChallenge").style.display = "none";
+    document.getElementById("phishingLevelComplete").style.display = "none";
+    document.getElementById("phishingResetRow").style.display = "none";
+
+    document.getElementById("phishingStartTitle").textContent = "PHISHING TRAINING LEVEL 1";
+    document.querySelector('#phishingStartScreen .action').textContent = "START LEVEL 1 →";
+
+    renderPhishingLevels();
+    saveQShieldProgress();
+    refreshQShieldDashboard();
+}
+
+function showPhishingQuestion(){
+    const level = phishingLevels[phishingLevel];
+    const q = level.questions[phishingIndex];
+
+    document.getElementById("phishingLevelIntro").textContent = level.intro;
+    document.getElementById("phishingFrom").textContent = level.from;
+    document.getElementById("phishingSubject").textContent = level.subject;
+    document.getElementById("phishingThreatMessage").textContent = level.message;
+    document.getElementById("phishingQuestion").textContent = q.q;
+
+    const options = document.getElementById("phishingOptions");
+    options.innerHTML = "";
+
+    q.options.forEach((option,index)=>{
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = option;
+        btn.onclick = () => answerPhishingQuestion(index);
+        options.appendChild(btn);
+    });
+
+    const result = document.getElementById("phishingResult");
+    result.className = "result";
+    result.textContent = "";
+
+    document.getElementById("nextPhishing").style.display = "none";
+    document.getElementById("phishingScore").textContent =
+        "LEVEL " + level.level + " SCORE: " + phishingScoreValue + " / 5";
+}
+
+function answerPhishingQuestion(index){
+    if(!Number.isInteger(index) || index < 0 || index >= phishingLevels[phishingLevel]?.questions?.[phishingIndex]?.options?.length || document.getElementById("nextPhishing").style.display !== "none") return;
+    const level = phishingLevels[phishingLevel];
+    const q = level.questions[phishingIndex];
+    const result = document.getElementById("phishingResult");
+
+    document.querySelectorAll("#phishingOptions .option")
+        .forEach(btn => btn.disabled = true);
+
+    if(index === q.answer){
+        phishingScoreValue++;
+        result.className = "result success";
+        result.innerHTML = "✓ CORRECT<br><br>" + q.explanation;
+    }else{
+        result.className = "result danger";
+        result.innerHTML = "✗ NOT SAFE — HERE IS WHAT TO DO:<br><br>" + q.explanation;
+    }
+
+    document.getElementById("phishingScore").textContent =
+        "LEVEL " + level.level + " SCORE: " + phishingScoreValue + " / 5";
+
+    document.getElementById("nextPhishing").style.display = "inline-block";
+    saveQShieldProgress();
+}
+
+function nextPhishingQuestion(){
+    if(document.getElementById("nextPhishing").style.display === "none") return;
+    phishingIndex++;
+
+    if(phishingIndex >= phishingLevels[phishingLevel].questions.length){
+        completePhishingLevel();
+        return;
+    }
+
+    showPhishingQuestion();
+    saveQShieldProgress();
+}
+
+function completePhishingLevel(){
+    const level = phishingLevels[phishingLevel];
+    const result = document.getElementById("phishingResult");
+
+    document.getElementById("phishingResetRow").style.display = "flex";
+    document.getElementById("phishingChallenge").style.display = "none";
+    document.getElementById("phishingLevelComplete").style.display = "block";
+
+    if(phishingLevel + 1 > completedPhishingLevels){
+        completedPhishingLevels = phishingLevel + 1;
+    }
+
+    phishingLevelResults[phishingLevel] = phishingScoreValue;
+    recordChallenge("phishing",phishingScoreValue);
+
+    setPhishingResetButton();
+
+    document.getElementById("phishingCompleteTitle").textContent =
+        "✓ LEVEL " + level.level + " COMPLETE";
+
+    document.getElementById("phishingCompleteText").innerHTML =
+        "Threat scenario cleared: <strong>" + level.title + "</strong><br>" +
+        "Your score: <strong>" + phishingScoreValue + " / 5</strong><br><br>" +
+        (phishingLevel < phishingLevels.length - 1
+            ? "The next threat scenario is now unlocked. Ready for a harder challenge?"
+            : "All five phishing training levels are complete. Quantum Shadow training mission accomplished.");
+
+    const nextButton = document.getElementById("nextPhishingLevel");
+
+    if(phishingLevel < phishingLevels.length - 1){
+        nextButton.style.display = "inline-block";
+        nextButton.textContent = "START LEVEL " + (phishingLevel + 2) + " →";
+    }else{
+        nextButton.style.display = "none";
+    }
+
+    renderPhishingLevels();
+    saveQShieldProgress();
+    refreshQShieldDashboard();
+}
+
+function startNextPhishingLevel(){
+    if(phishingLevel >= phishingLevels.length - 1) return;
+    if(phishingIndex < phishingLevels[phishingLevel].questions.length || completedPhishingLevels <= phishingLevel) return;
+
+    phishingLevel++;
+    phishingIndex = 0;
+    phishingScoreValue = 0;
+
+    document.getElementById("phishingResetRow").style.display = "flex";
+    setPhishingResetButton();
+
+    document.getElementById("phishingLevelComplete").style.display = "none";
+    document.getElementById("phishingChallenge").style.display = "block";
+
+    renderPhishingLevels();
+    showPhishingQuestion();
+    saveQShieldProgress();
+}
+
+renderPhishingLevels();
+
+/* ================= URL SCANNER ================= */
+
+function scanURL(){
+
+    const input = document.getElementById("urlInput");
+    const result = document.getElementById("urlResult");
+    const status = document.getElementById("urlScanStatus");
+    const raw = String(input.value || "").trim();
+
+    const escapeHTML = text => String(text).replace(/[&<>"']/g, char => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
+    }[char]));
+
+    const showInputError = (heading, message) => {
+        result.className = "result danger";
+        result.textContent = heading + "\n\n" + message;
+        status.style.display = "none";
+    };
+
+    if(!raw){
+        showInputError("⚠ NO URL ENTERED", "Enter a complete website address or domain first.");
+        return;
+    }
+
+    // Only web URLs are in scope. If a scheme is omitted, assume HTTPS.
+    let value = raw;
+    if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) value = "https://" + value;
+
+    let parsed;
+    try {
+        parsed = new URL(value);
+    } catch(error) {
+        showInputError("⚠ INVALID URL FORMAT", "Check the spelling, domain name, and URL structure, then scan again.");
+        return;
+    }
+
+    if(parsed.protocol !== "http:" && parsed.protocol !== "https:"){
+        showInputError("⚠ UNSUPPORTED URL PROTOCOL", "Only HTTP and HTTPS website addresses can be analyzed.");
+        return;
+    }
+    if(!parsed.hostname || parsed.hostname.trim() === ""){
+        showInputError("⚠ INVALID URL FORMAT", "A valid hostname is required.");
+        return;
+    }
+
+    status.style.display = "block";
+    status.textContent = "◉ RUNNING LOCAL SECURITY ANALYSIS...";
+    result.className = "result";
+    result.innerHTML = "";
+
+    const hostname = parsed.hostname.toLowerCase().replace(/\.$/, "");
+    const full = value.toLowerCase();
+    const findings = [];
+    let risk = 0;
+
+    function addFinding(points, severity, title, detail){
+        risk += points;
+        findings.push({severity,title,detail});
+    }
+
+    // 1. Transport security is a caution, not proof of maliciousness.
+    if(parsed.protocol === "http:"){
+        addFinding(8,"CAUTION","HTTP CONNECTION","The URL uses HTTP instead of HTTPS. Information sent to the site may not be protected in transit.");
+    }
+
+    // 2. User-info syntax can make the hostname visually confusing.
+    if(parsed.username || parsed.password){
+        addFinding(25,"HIGH","USER INFO IN URL","The URL contains embedded username or password fields before the hostname. This structure can be used to disguise the actual destination.");
+    }
+
+    // 3. Literal IP destinations.
+    const ipv4 = /^(\d{1,3}\.){3}\d{1,3}$/.test(hostname) && hostname.split(".").every(part => Number(part) <= 255);
+    const ipv6 = /^\[[0-9a-f:]+\]$/i.test(hostname);
+    if(ipv4 || ipv6){
+        addFinding(15,"CAUTION","IP-ADDRESS DESTINATION","The link points directly to an IP address rather than a conventional domain name. This can be legitimate, but deserves extra verification.");
+    }
+
+    // 4. Internationalized/punycode hostname; browsers may display similar-looking characters.
+    if(hostname.split(".").some(part => part.startsWith("xn--"))){
+        addFinding(18,"CAUTION","PUNYCODE / INTERNATIONALIZED DOMAIN","The hostname contains a punycode label. Carefully confirm the spelling and identity of the destination.");
+    }
+
+    // 5. Known shortening services; list is illustrative and not exhaustive.
+    const shorteners = ["bit.ly","tinyurl.com","t.co","goo.gl","is.gd","ow.ly","buff.ly","cutt.ly","shorturl.at","rebrand.ly","tiny.cc"];
+    if(shorteners.includes(hostname)){
+        addFinding(16,"CAUTION","URL SHORTENER","The link uses a URL-shortening service, so its final destination is not apparent from this address alone.");
+    }
+
+    // 6. Language associated with account/payment pressure, assessed in URL text only.
+    const suspiciousWords = ["verify","verification","secure-login","account-verify","password-reset","signin-check","update-account","wallet-connect","confirm-login","unlock-account","billing-alert","payment-verify","security-alert","urgent","suspended","webscr"];
+    const matchedWords = suspiciousWords.filter(word => full.includes(word));
+    if(matchedWords.length){
+        addFinding(Math.min(18, 5 + matchedWords.length * 3),"CAUTION","SUSPICIOUS URL WORDING","The URL contains wording often used in account or payment lures: " + matchedWords.slice(0,4).join(", ") + ". Such words are not proof of fraud.");
+    }
+
+    // 7. Unusually nested hostnames.
+    const labels = hostname.split(".").filter(Boolean);
+    if(labels.length >= 5){
+        addFinding(8,"CAUTION","MANY SUBDOMAINS","The hostname has many subdomain levels. This is not inherently malicious; confirm the registered domain.");
+    }
+
+    // 8. Brand-like text in a hostname is not proof. Avoid a simple substring rule:
+    // only warn when a brand token is present but the hostname is not a known brand domain.
+    const brandDomains = {
+        google:["google.com","google.co.in","google.co.uk"],
+        microsoft:["microsoft.com","microsoftonline.com","live.com","outlook.com"],
+        apple:["apple.com","icloud.com"],
+        paypal:["paypal.com"],
+        amazon:["amazon.com","amazon.in","amazon.co.uk"],
+        instagram:["instagram.com"],
+        facebook:["facebook.com"],
+        whatsapp:["whatsapp.com"],
+        netflix:["netflix.com"],
+        github:["github.com"],
+        sbi:["sbi.co.in","onlinesbi.sbi"],
+        icici:["icicibank.com"],
+        hdfc:["hdfcbank.com"]
+    };
+    const brandToken = Object.keys(brandDomains).find(brand => hostname.split(/[.-]/).includes(brand));
+    if(brandToken && !brandDomains[brandToken].some(domain => hostname === domain || hostname.endsWith("." + domain))){
+        addFinding(16,"CAUTION","POSSIBLE BRAND NAME MISUSE","The hostname includes a brand-related label but does not match the limited list of known domains used by this scanner. Confirm independently.");
+    }
+
+    // 9. Long URL / encoded content indicators.
+    if(value.length > 180){
+        addFinding(6,"CAUTION","UNUSUALLY LONG URL","This address is unusually long. Length alone is not a reliable maliciousness indicator.");
+    }
+    const encodedCount = (value.match(/%[0-9a-f]{2}/gi) || []).length;
+    if(encodedCount >= 8){
+        addFinding(6,"CAUTION","ENCODED URL CONTENT","The address contains substantial percent-encoded content. Encoding is common, but may make parts of a link less readable.");
+    }
+
+    // 10. Non-default port.
+    if(parsed.port && !["80","443"].includes(parsed.port)){
+        addFinding(8,"CAUTION","NON-STANDARD PORT","The URL uses a non-standard web port (" + parsed.port + "). This can be legitimate, but verify the destination.");
+    }
+
+    // 11. Redirect parameters, including a single relevant parameter.
+    const redirectKeys = ["redirect","url","next","return","continue","dest","destination","target","redir"];
+    const redirectHits = [...parsed.searchParams.keys()].filter(key => redirectKeys.includes(key.toLowerCase()));
+    if(redirectHits.length){
+        addFinding(Math.min(10, 4 + redirectHits.length * 2),"CAUTION","REDIRECT-STYLE PARAMETER","The URL contains a parameter commonly used to specify another destination. The scanner does not follow or validate redirects.");
+    }
+
+    // 12. File suffixes that may represent executable/script downloads.
+    if(/\.(exe|scr|msi|bat|cmd|js|vbs|apk|ps1|jar)(?:$|[?#])/i.test(parsed.pathname)){
+        addFinding(16,"CAUTION","EXECUTABLE OR SCRIPT FILE PATH","The path appears to reference an executable or script file. Do not download or run files unless you trust the source.");
+    }
+
+    // 13. Hostname contains an unusually large number of hyphen-separated labels.
+    if(labels.some(label => (label.match(/-/g) || []).length >= 3)){
+        addFinding(5,"CAUTION","UNUSUAL HOSTNAME FORM","A hostname label contains several hyphens. This can be legitimate; inspect the domain carefully.");
+    }
+
+    risk = Math.min(100, risk);
+
+    let verdict, verdictClass, recommendation;
+    if(risk >= 45){
+        verdict="HIGH RISK INDICATORS";
+        verdictClass="danger";
+        recommendation="Do not open the link or enter sensitive information. Verify the destination independently using a trusted source.";
+    }else if(risk >= 20){
+        verdict="SUSPICIOUS PATTERNS";
+        verdictClass="danger";
+        recommendation="Treat this URL cautiously. Verify the domain independently before interacting with the site.";
+    }else if(risk >= 8){
+        verdict="CAUTION ADVISED";
+        verdictClass="danger";
+        recommendation="Some characteristics deserve verification. This score is only a heuristic, not a verdict about the website.";
+    }else{
+        verdict="FEW RISK INDICATORS DETECTED";
+        verdictClass="success";
+        recommendation="The local rules found few warning patterns. This is not a guarantee that the website is safe.";
+    }
+
+    const summary = findings.length
+        ? findings.map((f,i)=>`<div style="margin:10px 0;padding:10px 12px;border-left:3px solid ${f.severity === "HIGH" ? "#ff3b5c" : "#f5c542"};background:rgba(255,255,255,.02);"><strong>${i+1}. ${escapeHTML(f.title)}</strong><br><span style="color:#9cb3c9;">${escapeHTML(f.detail)}</span></div>`).join("")
+        : "<div style=\"margin:10px 0;color:#9cb3c9;\">No specific suspicious pattern was detected in the URL structure.</div>";
+
+    result.className="result " + verdictClass;
+    result.innerHTML =
+        `<div style="font-size:18px;font-weight:bold;letter-spacing:1px;">${escapeHTML(verdict)}</div>` +
+        `<div style="margin-top:10px;"><strong>LOCAL RISK SCORE: ${risk} / 100</strong></div>` +
+        `<div style="margin-top:14px;"><strong>URL ANALYZED</strong><br><span style="word-break:break-all;color:#9cb3c9;">${escapeHTML(value)}</span></div>` +
+        `<div style="margin-top:16px;"><strong>SECURITY FINDINGS</strong>${summary}</div>` +
+        `<div style="margin-top:16px;"><strong>RECOMMENDATION</strong><br><span style="color:#9cb3c9;">${escapeHTML(recommendation)}</span></div>` +
+        `<div style="margin-top:16px;color:#6fa985;font-size:11px;">Q-SHIELD LOCAL ANALYSIS • STRUCTURE-BASED CHECK ONLY • NO GUARANTEE OF SAFETY</div>`;
+
+    status.textContent="◉ LOCAL ANALYSIS COMPLETE";
+    setTimeout(()=>{status.style.display="none";},1800);
+}
+
+/* ================= QUIZ ================= */
+
+const quizLevels = [
+{level:1,title:"LEVEL 1 • PASSWORD & ACCOUNT SAFETY",intro:"Focus: build strong account habits without repeating the phishing scenarios used in the Phishing Inbox.",questions:[
+{q:"QUESTION 1 / 5 — Which password is safest for an important account?",options:["12345678","password2026","Your name and birth year as a personal detail that is easy for others to guess","A long unique passphrase you do not reuse"],answer:3,explanation:"Use a long, unique password or passphrase for every important account. Avoid predictable personal information and never reuse the same password across important services."},
+{q:"QUESTION 2 / 5 — What is the best way to manage many different strong passwords?",options:["Use one master password everywhere","Write the same password on every device","Use a reputable password manager","Share the passwords with a friend"],answer:2,explanation:"A reputable password manager can generate and store unique passwords, making it easier to avoid weak or repeated credentials."},
+{q:"QUESTION 3 / 5 — Which account should usually receive the strongest protection first?",options:["A game account you rarely use","A temporary forum account","A public comment account","Your main email account"],answer:3,explanation:"Your main email account can be used to reset other accounts, so protecting it strongly helps protect your wider digital identity."},
+{q:"QUESTION 4 / 5 — What is a safer way to create security-question answers?",options:["Use answers everyone can find on your profile when setting up account recovery questions","Use the same answer everywhere","Use random or hard-to-guess answers and store them securely","Use your exact birth date"],answer:2,explanation:"Publicly knowable details can make security questions easy to guess. Where security questions are required, use hard-to-guess answers and store them securely."},
+{q:"QUESTION 5 / 5 — What should you do after receiving a password-breach warning from a service you actually use?",options:["Ignore it permanently","Reuse the same password on another site so it is easier to remember across accounts","Post your password online for advice","Change the affected password and review the account for unusual activity"],answer:3,explanation:"If a service reports a breach, change the affected password to a unique one and review the account for suspicious activity. If that password was reused elsewhere, change it there too."}]},
+{level:2,title:"LEVEL 2 • SAFE WEB BROWSING",intro:"Focus: understand how websites, browser features and downloads can create risk even when a page looks professional.",questions:[
+{q:"QUESTION 1 / 5 — What does HTTPS mainly tell you?",options:["The website is guaranteed to be honest","The website cannot contain scams","The connection is encrypted between your browser and the site","The website has been approved by your school because it uses a protected connection"],answer:2,explanation:"HTTPS protects the connection in transit, but it does not prove that the website itself is trustworthy. You still need to check the domain and context."},
+{q:"QUESTION 2 / 5 — What is the safest response to a browser pop-up saying you have won a prize?",options:["Enter your details immediately","Download the offered 'verification' file before checking whether the source is trustworthy","Allow notifications to claim it","Close the pop-up and use a trusted route if you genuinely need the service"],answer:3,explanation:"Unexpected prize pop-ups can be used to push unwanted downloads or collect information. Close them and navigate to the genuine service yourself if needed."},
+{q:"QUESTION 3 / 5 — Before downloading a file, what should you check first?",options:["Only the file's picture","Whether the download button is large and easy to find on the page","The source, file type and whether you expected the file","Whether the page uses bright colours"],answer:2,explanation:"Check where the file comes from, what type of file it is, and whether you actually expected it. A professional-looking page is not proof of safety."},
+{q:"QUESTION 4 / 5 — Why should you avoid installing cracked or pirated software?",options:["It always runs faster","It guarantees free updates","It improves account security simply because it was downloaded from a website that looks professional and familiar","It may contain malware or unwanted changes and has no trustworthy support path"],answer:3,explanation:"Cracked software may be modified to include malware, credential stealers or unwanted programs. Use legitimate software from trusted sources instead."},
+{q:"QUESTION 5 / 5 — A website asks to enable notifications before showing its content. What is the safer choice when the request seems unnecessary?",options:["Allow it automatically","Allow every permission","Disable browser security whenever a website asks for permission to show notifications","Decline the notification permission"],answer:3,explanation:"Web notifications can be abused for spam or misleading alerts. If a site does not genuinely need them, decline the permission."}]},
+{level:3,title:"LEVEL 3 • DEVICE & SOFTWARE SECURITY",intro:"Focus: reduce device risk through updates, trusted software, removable-media safety and physical protection.",questions:[
+{q:"QUESTION 1 / 5 — Why are operating-system updates important?",options:["They only change wallpapers and appearance settings without affecting the software itself","They reveal saved passwords","They remove all files","They can patch security vulnerabilities"],answer:3,explanation:"Security updates often patch vulnerabilities that attackers could exploit. Keeping the operating system updated is a basic modern cyber-safety habit."},
+{q:"QUESTION 2 / 5 — What is the safest source for installing an app?",options:["A random pop-up","An unofficial cracked-app site","A link from an unknown stranger that appears in a message or social-media conversation","The official app store or trusted vendor source"],answer:3,explanation:"Use official stores or trusted vendor sources where possible. Unofficial downloads may be modified to contain malware or unwanted software."},
+{q:"QUESTION 3 / 5 — What should you check before installing an unfamiliar browser extension?",options:["Only its icon","Whether it promises free rewards","The publisher, permissions, reviews and whether you actually need it","Whether it asks for every permission before you install and start using the application"],answer:2,explanation:"Extensions can access browsing data and pages. Check the publisher, requested permissions and reputation before installing one."},
+{q:"QUESTION 4 / 5 — What is a safer practice with an unknown USB drive?",options:["Plug it into every computer you can find before checking whether the device is trustworthy","Open every file immediately","Share it with everyone","Do not use it unless it can be safely verified"],answer:3,explanation:"Unknown removable media can contain malicious files. Avoid connecting untrusted USB devices to important computers and follow your organization's security policy."},
+{q:"QUESTION 5 / 5 — Why should you lock your computer when stepping away?",options:["It makes the screen brighter while the device is left open and unattended","It deletes malware","It improves Wi-Fi","It prevents others from casually accessing your open session"],answer:3,explanation:"A locked screen creates a simple physical security barrier and helps prevent someone nearby from reading information or using your logged-in accounts."}]},
+{level:4,title:"LEVEL 4 • PRIVACY & DIGITAL FOOTPRINT",intro:"Focus: control personal information, permissions and public exposure so you share only what is necessary.",questions:[
+{q:"QUESTION 1 / 5 — What is data minimization?",options:["Saving every piece of information forever even when the service does not actually need it","Giving every app full access","Deleting your whole account","Sharing only the personal information that is actually needed"],answer:3,explanation:"Data minimization means providing only the information necessary for a specific purpose. Less exposed data can mean less impact if an account or service is compromised."},
+{q:"QUESTION 2 / 5 — Which detail is safest to keep off a public social-media profile?",options:["A favourite movie","A hobby","A school project topic that you have recently discussed with classmates or teachers","Your home address and daily routine"],answer:3,explanation:"Addresses and predictable routines can expose physical-safety and privacy risks. Share personal details carefully and keep unnecessary sensitive information private."},
+{q:"QUESTION 3 / 5 — What should you review when an app requests access to your microphone or camera?",options:["Nothing; all apps need them","Whether the app logo looks professional","Whether the permission is necessary for the app's actual function","Whether your friends already accepted it before you decide if the permission is necessary"],answer:2,explanation:"Review whether the requested permission makes sense for the app's purpose. Deny unnecessary access and revisit permissions periodically."},
+{q:"QUESTION 4 / 5 — What is a good habit before posting a photo online?",options:["Post it immediately","Include your location every time","Show private documents in the background so the picture contains more useful context for other viewers","Check the image for private information, location clues or documents"],answer:3,explanation:"Photos can reveal addresses, school IDs, documents, schedules or location clues. Review the background before posting."},
+{q:"QUESTION 5 / 5 — What is a safer approach to public Wi-Fi?",options:["Use it for sensitive tasks without thinking","Turn off all device security","Share files with everyone nearby","Avoid sensitive activity on untrusted networks or use a trusted secure connection"],answer:3,explanation:"Public networks can be untrusted. Avoid sensitive activity when possible and use a trusted secure connection and normal device protections."}]},
+{level:5,title:"LEVEL 5 • INCIDENT RESPONSE & RECOVERY",intro:"Focus: know what to do after something goes wrong, including suspected compromise, lost devices and data loss.",questions:[
+{q:"QUESTION 1 / 5 — You lose a phone that contains important accounts. What should you do first?",options:["Wait a week","Post the phone's details publicly","Disable all account protection","Use your account/device security tools to lock or secure the device and protect important accounts"],answer:3,explanation:"Act quickly: use available device-location or remote-lock features, secure important accounts, and contact your provider or school if required."},
+{q:"QUESTION 2 / 5 — What is the main purpose of a backup?",options:["To make passwords public","To disable updates","To replace security software","To help recover important data after loss, damage or some cyber incidents"],answer:3,explanation:"Backups provide a recovery path when important files are lost, corrupted, damaged or affected by certain cyber incidents. Keep backups protected and test recovery."},
+{q:"QUESTION 3 / 5 — You discover an unfamiliar login on an account. What is a strong response?",options:["Ignore it","Share your password with friends","Delete all security alerts","Secure the account, review active sessions and change the password if needed"],answer:3,explanation:"Treat an unfamiliar login seriously. Secure the account, review sessions and activity, change the password if compromise is possible, and enable stronger protection."},
+{q:"QUESTION 4 / 5 — Why is it useful to keep recovery codes stored safely?",options:["They are meant to be posted publicly","They replace every password forever","They let strangers access your account","They can help you regain access when your normal authentication method is unavailable"],answer:3,explanation:"Recovery codes can provide a backup authentication method if you lose access to a device or normal sign-in method. Store them privately and securely."},
+{q:"QUESTION 5 / 5 — If malware is suspected on a school computer, what is the safest immediate action?",options:["Keep clicking files to test it","Install random tools from the internet","Ignore the warning and continue normally","Stop risky activity and report the issue to the responsible IT or school authority"],answer:3,explanation:"Do not keep experimenting with a potentially infected device. Stop risky activity and report it to the responsible IT or school authority so the device can be assessed safely."}] }
+];
+
+let quizLevel=0, quizIndex=0, quizScore=0, completedQuizLevels=0;
+let phishingLevelResults=[null,null,null,null,null];
+let quizLevelResults=[null,null,null,null,null];
+
+function renderQuizLevels(){
+    const bar=document.getElementById("quizLevelBar");
+    if(!bar)return;
+    bar.innerHTML="";
+    quizLevels.forEach((l,i)=>{
+        const b=document.createElement("div");
+        b.className="quiz-level-badge";
+        if(i<completedQuizLevels){
+            const score=quizLevelResults[i] ?? 0;
+            const wrong=5-score;
+            b.classList.add(wrong>=4 ? "completed-bad" : "completed-good");
+            b.textContent=(wrong>=4 ? "✗" : "✓")+" LEVEL "+(i+1);
+        }else if(i===quizLevel){
+            b.classList.add("active");
+            b.textContent="LEVEL "+(i+1);
+        }else{
+            b.classList.add("locked");
+            b.textContent="🔒 LEVEL "+(i+1);
+        }
+        bar.appendChild(b);
+    });
+}
+function setQuizResetButton(){const b=document.getElementById("quizQuitReset");if(!b)return;if(completedQuizLevels>=quizLevels.length){b.textContent="RESET";b.classList.add("final-reset");}else{b.textContent="I QUIT!!";b.classList.remove("final-reset");}}
+function startCurrentQuizLevel(){if(!participantGate("quiz"))return;}
+function showQuestion(){const l=quizLevels[quizLevel],q=l.questions[quizIndex];document.getElementById("quizLevelIntro").textContent=l.intro;document.getElementById("quizQuestion").textContent=q.q;const o=document.getElementById("quizOptions");o.innerHTML="";q.options.forEach((x,i)=>{const b=document.createElement("button");b.className="option";b.textContent=x;b.onclick=()=>answerQuiz(i);o.appendChild(b);});const r=document.getElementById("quizResult");r.className="result";r.textContent="";document.getElementById("nextQuestion").style.display="none";document.getElementById("quizScore").textContent="LEVEL "+l.level+" SCORE: "+quizScore+" / 5";}
+function answerQuiz(i){if(!Number.isInteger(i)||i<0||i>=quizLevels[quizLevel]?.questions?.[quizIndex]?.options?.length||document.getElementById("nextQuestion").style.display!=="none")return;const q=quizLevels[quizLevel].questions[quizIndex];document.querySelectorAll("#quizOptions .option").forEach(b=>b.disabled=true);const r=document.getElementById("quizResult");if(i===q.answer){quizScore++;r.className="result success";r.innerHTML="✓ CORRECT — +10 SECURITY POINTS<br><br>"+q.explanation;}else{r.className="result danger";r.innerHTML="✗ NOT SAFE — HERE IS WHAT TO DO:<br><br>"+q.explanation;}document.getElementById("quizScore").textContent="LEVEL "+quizLevels[quizLevel].level+" SCORE: "+quizScore+" / 5";document.getElementById("nextQuestion").style.display="inline-block";saveQShieldProgress();}
+function nextQuestion(){if(document.getElementById("nextQuestion").style.display==="none")return;quizIndex++;if(quizIndex>=quizLevels[quizLevel].questions.length){completeQuizLevel();return;}showQuestion();saveQShieldProgress();}
+function completeQuizLevel(){const l=quizLevels[quizLevel];document.getElementById("quizChallenge").style.display="none";document.getElementById("quizLevelComplete").style.display="block";document.getElementById("quizResetRow").style.display="flex";if(quizLevel+1>completedQuizLevels)completedQuizLevels=quizLevel+1;quizLevelResults[quizLevel]=quizScore;recordChallenge("quiz",quizScore);setQuizResetButton();renderQuizLevels();saveQShieldProgress();refreshQShieldDashboard();document.getElementById("quizCompleteTitle").textContent="✓ LEVEL "+l.level+" COMPLETE";document.getElementById("quizCompleteText").innerHTML="Security topic cleared: <strong>"+l.title+"</strong><br>Your score: <strong>"+quizScore+" / 5</strong><br><br>"+(quizLevel<quizLevels.length-1?"The next security level is now unlocked. Ready for the next challenge?":"All five Security Quiz levels are complete. Quantum Shadow security training mission accomplished.");const n=document.getElementById("nextQuizLevel");if(quizLevel<quizLevels.length-1){n.style.display="inline-block";n.textContent="START LEVEL "+(quizLevel+2)+" →";}else n.style.display="none";}
+function startNextQuizLevel(){if(quizLevel>=quizLevels.length-1)return;if(quizIndex<quizLevels[quizLevel].questions.length||completedQuizLevels<=quizLevel)return;quizLevel++;quizIndex=0;quizScore=0;document.getElementById("quizLevelComplete").style.display="none";document.getElementById("quizChallenge").style.display="block";document.getElementById("quizResetRow").style.display="flex";setQuizResetButton();renderQuizLevels();showQuestion();saveQShieldProgress();}
+function resetSecurityQuiz(){quizLevel=0;quizIndex=0;quizScore=0;completedQuizLevels=0;quizLevelResults=[null,null,null,null,null];document.getElementById("quizChallenge").style.display="none";document.getElementById("quizLevelComplete").style.display="none";document.getElementById("quizResetRow").style.display="none";document.getElementById("quizStartScreen").style.display="block";document.getElementById("quizStartTitle").textContent="SECURITY QUIZ LEVEL 1";document.querySelector('#quizStartScreen .action').textContent="START LEVEL 1 →";renderQuizLevels();setQuizResetButton();saveQShieldProgress();refreshQShieldDashboard();}
+renderQuizLevels();
+
+/* ================= LOCAL TRAINING PROGRESS + DASHBOARD ================= */
+const QSHIELD_STORAGE_KEY = "qshield_training_progress_v2";
+let storageAvailable = true;
+
+function saveQShieldProgress(){
+    const payload={version:2,phishing:{completed:completedPhishingLevels,results:phishingLevelResults,level:phishingLevel},quiz:{completed:completedQuizLevels,results:quizLevelResults,level:quizLevel}};
+    try{localStorage.setItem(QSHIELD_STORAGE_KEY,JSON.stringify(payload));storageAvailable=true;}catch(err){storageAvailable=false;}
+}
+function loadQShieldProgress(){
+    let data; try{data=JSON.parse(localStorage.getItem(QSHIELD_STORAGE_KEY)||"null");storageAvailable=true;}catch(err){data=null;storageAvailable=false;}
+    if(!data||data.version!==2)return;
+    const validResults=arr=>Array.isArray(arr)&&arr.length===5&&arr.every(v=>v===null||(Number.isInteger(v)&&v>=0&&v<=5));
+    if(data.phishing&&Number.isInteger(data.phishing.completed)&&data.phishing.completed>=0&&data.phishing.completed<=5&&validResults(data.phishing.results)){completedPhishingLevels=data.phishing.completed;phishingLevelResults=data.phishing.results.slice();phishingLevel=Math.min(Math.max(0,data.phishing.level|0),Math.max(0,completedPhishingLevels-1),4);phishingIndex=0;phishingScoreValue=0;}
+    if(data.quiz&&Number.isInteger(data.quiz.completed)&&data.quiz.completed>=0&&data.quiz.completed<=5&&validResults(data.quiz.results)){completedQuizLevels=data.quiz.completed;quizLevelResults=data.quiz.results.slice();quizLevel=Math.min(Math.max(0,data.quiz.level|0),Math.max(0,completedQuizLevels-1),4);quizIndex=0;quizScore=0;}
+}
+function refreshQShieldDashboard(){
+    const pDone=completedPhishingLevels,qDone=completedQuizLevels,completed=pDone+qDone;let earned=0,attempted=0;
+    for(let i=0;i<pDone;i++){if(Number.isInteger(phishingLevelResults[i])){earned+=phishingLevelResults[i];attempted+=5;}}
+    for(let i=0;i<qDone;i++){if(Number.isInteger(quizLevelResults[i])){earned+=quizLevelResults[i];attempted+=5;}}
+    const accuracy=attempted?earned/attempted:0;
+    const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
+    set("completedLevelsMetric",completed+" / 10");set("accuracyMetric",attempted?Math.round(accuracy*100)+"%":"—");set("answeredMetric",attempted);
+    set("dashboardPhishingProgress",pDone+" / 5");set("dashboardQuizProgress",qDone+" / 5");set("dashboardTrainingPoints",earned+" / "+attempted);
+    set("dashboardProgressDetail",completed+" of 10 challenge levels completed • "+(attempted?Math.round(accuracy*100)+"% accuracy across completed levels":"No completed challenge results yet")+(storageAvailable?" • Browser save available":" • Browser saving unavailable"));
+}
+function clearQShieldProgress(){try{localStorage.removeItem(QSHIELD_STORAGE_KEY);localStorage.removeItem("qshield_training_progress_v1");}catch(err){}}
+loadQShieldProgress();
+loadLeaderboard();
+renderPhishingLevels();
+renderQuizLevels();
+refreshQShieldDashboard();
+
+/* ================= SAFE EDUCATIONAL TERMINAL ================= */
+const terminalCommandHistory=[];
+function runTerminalCommand(){
+    const input=document.getElementById("terminalInput"),out=document.getElementById("terminalOutput");if(!input||!out)return;
+    const raw=String(input.value||"").trim();if(!raw)return;input.value="";terminalCommandHistory.push(raw);
+    const lines=out.textContent.split("\n").filter(Boolean);
+    const command=raw.split(/\s+/)[0].toLowerCase(),arg=raw.slice(command.length).trim();
+    let response="";
+    if(command==="help")response="Available commands:\n  help        Show commands\n  status      Show sandbox status\n  scan <url>  Analyze URL patterns with local rules\n  tips        Display safe cybersecurity habits\n  history     Show this session's commands\n  clear       Clear terminal";
+    else if(command==="status")response="SANDBOX: ACTIVE\nDEVICE MONITORING: NOT AVAILABLE\nOS COMMAND EXECUTION: DISABLED\nURL ANALYSIS: LOCAL HEURISTICS ONLY\nTRAINING PROGRESS: "+(completedPhishingLevels+completedQuizLevels)+" / 10 levels";
+    else if(command==="tips")response="Cyber safety reminders:\n• Verify links independently before entering credentials.\n• Use unique passwords and MFA on your real accounts.\n• Keep your operating system and apps updated.\n• Do not share one-time codes or passwords.\n• Report suspicious messages through trusted channels.";
+    else if(command==="history")response=terminalCommandHistory.map((v,i)=>(i+1)+". "+v).join("\n")||"No command history.";
+    else if(command==="clear"){out.textContent="Q-SHIELD SANDBOX READY\n";return;}
+    else if(command==="scan"){
+        if(!arg){response="Usage: scan <url>\nExample: scan example.com";}
+        else{const scanInput=document.getElementById("urlInput");if(scanInput){scanInput.value=arg;const scannerNav=Array.from(document.querySelectorAll(".nav-item")).find(el=>(el.getAttribute("onclick")||"").includes("scanner"));openPage("scanner",scannerNav);scanURL();response="URL scanner opened and analysis submitted for: "+arg+"\nReview the scanner results on the URL Scanner page.";}else response="URL scanner controls are unavailable.";}
+    }
+    else response="Unknown command: "+command+"\nType help for available commands.";
+    out.textContent=lines.join("\n")+(lines.length?"\n":"")+"$ "+raw+"\n"+response+"\n";out.scrollTop=out.scrollHeight;
+}
+const terminalInputEl=document.getElementById("terminalInput");if(terminalInputEl)terminalInputEl.addEventListener("keydown",e=>{if(e.key==="Enter")runTerminalCommand();});
+
+/* ================= RESET ================= */
+
+function resetAll(){
+
+    if(confirm("Reset Cyber Safety Challenge session and saved local progress?\n\nThis clears training progress but keeps leaderboard records. Export your leaderboard backup separately to transfer it to another computer.")){
+        clearQShieldProgress();
+        location.reload();
+
+    }
+
+}
+
+</script>
+
+
+<style id="qshield-participant-modal-style">
+#qshieldParticipantOverlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(3px);z-index:99999;display:none;align-items:center;justify-content:center;padding:18px;}
+#qshieldParticipantCard{width:min(440px,100%);background:#101b1b;border:1px solid #39d98a;border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,.6);padding:26px;color:#e5f5ed;font-family:inherit;}
+#qshieldParticipantCard h2{color:#39d98a;text-align:center;margin:0 0 8px;}#qshieldParticipantCard p{color:#a8bdb5;text-align:center;margin:0 0 22px;}
+#qshieldParticipantCard label{display:block;margin:14px 0 6px;font-weight:600;}#qshieldParticipantCard input,#qshieldParticipantCard select{width:100%;box-sizing:border-box;background:#07120f;color:#e5f5ed;border:1px solid #34564a;border-radius:8px;padding:12px;font:inherit;}
+#qshieldParticipantCard button{width:100%;margin-top:20px;background:#20a96b;color:white;border:0;border-radius:9px;padding:12px;font-weight:700;cursor:pointer;}#qshieldParticipantCancel{background:transparent!important;border:1px solid #52665e!important;margin-top:8px!important;}#qshieldParticipantError{color:#ff8585;min-height:1.2em;margin-top:8px;text-align:center;}
+</style>
+<div id="qshieldParticipantOverlay" role="dialog" aria-modal="true" aria-labelledby="qshieldParticipantTitle">
+ <div id="qshieldParticipantCard"><h2 id="qshieldParticipantTitle">PARTICIPANT REGISTRATION</h2><p>Enter your details to begin this challenge.</p>
+ <label for="qshieldParticipantName">Name or nickname</label><input id="qshieldParticipantName" maxlength="24" autocomplete="off" placeholder="Enter a nickname">
+ <label for="qshieldParticipantAge">Age range</label><select id="qshieldParticipantAge"><option value="">Select age range</option><option>10-12</option><option>13-15</option><option>16-17</option><option>18+</option></select>
+ <div id="qshieldParticipantError" role="alert"></div><button id="qshieldParticipantStart" onclick="beginRegisteredChallenge()">START CHALLENGE</button><button id="qshieldParticipantCancel" onclick="document.getElementById('qshieldParticipantOverlay').style.display='none'">CANCEL</button></div></div>
+
+</body>
+</html>
