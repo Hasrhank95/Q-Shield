@@ -1390,7 +1390,9 @@ footer div:first-child {
             <input id="terminalInput" class="input" placeholder="Enter command (e.g. help)" autocomplete="off" spellcheck="false" style="flex:1;" aria-label="Terminal command">
             <button class="action" onclick="runTerminalCommand()">RUN</button>
         </div>
-        <p style="font-size:11px;color:#648c72;margin-top:10px;">Commands: help, clear, status, scan &lt;url&gt;, tips, history</p>
+        <p style="font-size:11px;color:#648c72;margin-top:10px;">
+Commands: help, clear, status, scan &lt;url&gt;, tips, history, theme
+</p>
 
     </div>
 
@@ -2216,6 +2218,28 @@ renderPhishingLevels();
 renderQuizLevels();
 refreshQShieldDashboard();
 
+
+/* ================= THEME CONTROL ================= */
+
+function toggleQShieldTheme() {
+    const isLight = document.body.classList.toggle("q-light-theme");
+
+    localStorage.setItem(
+        "qshieldTheme",
+        isLight ? "light" : "dark"
+    );
+
+    return isLight;
+}
+
+// Restore previously selected theme
+(function restoreQShieldTheme() {
+    const savedTheme = localStorage.getItem("qshieldTheme");
+
+    if (savedTheme === "light") {
+        document.body.classList.add("q-light-theme");
+    }
+})();
 /* ================= SAFE EDUCATIONAL TERMINAL ================= */
 const terminalCommandHistory=[];
 function runTerminalCommand(){
@@ -2224,8 +2248,25 @@ function runTerminalCommand(){
     const lines=out.textContent.split("\n").filter(Boolean);
     const command=raw.split(/\s+/)[0].toLowerCase(),arg=raw.slice(command.length).trim();
     let response="";
-    if(command==="help")response="Available commands:\n  help        Show commands\n  status      Show sandbox status\n  scan <url>  Analyze URL patterns with local rules\n  tips        Display safe cybersecurity habits\n  history     Show this session's commands\n  clear       Clear terminal";
-    else if(command==="status")response="SANDBOX: ACTIVE\nDEVICE MONITORING: NOT AVAILABLE\nOS COMMAND EXECUTION: DISABLED\nURL ANALYSIS: LOCAL HEURISTICS ONLY\nTRAINING PROGRESS: "+(completedPhishingLevels+completedQuizLevels)+" / 10 levels";
+    
+if(command==="help")response=
+"Available commands:\n"+
+"  help        Show commands\n"+
+"  status      Show sandbox status\n"+
+"  scan <url>  Analyze URL patterns\n"+
+"  tips        Display cybersecurity habits\n"+
+"  history     Show command history\n"+
+"  theme       Switch Dark / Light Mode\n"+
+"  clear       Clear terminal";
+    
+else if(command==="theme") {
+    const isLight = toggleQShieldTheme();
+
+    response = isLight
+        ? "THEME CHANGED: LIGHT MODE ACTIVATED"
+        : "THEME CHANGED: DARK MODE ACTIVATED";
+}
+else if(command==="status")response="SANDBOX: ACTIVE\nDEVICE MONITORING: NOT AVAILABLE\nOS COMMAND EXECUTION: DISABLED\nURL ANALYSIS: LOCAL HEURISTICS ONLY\nTRAINING PROGRESS: "+(completedPhishingLevels+completedQuizLevels)+" / 10 levels";
     else if(command==="tips")response="Cyber safety reminders:\n• Verify links independently before entering credentials.\n• Use unique passwords and MFA on your real accounts.\n• Keep your operating system and apps updated.\n• Do not share one-time codes or passwords.\n• Report suspicious messages through trusted channels.";
     else if(command==="history")response=terminalCommandHistory.map((v,i)=>(i+1)+". "+v).join("\n")||"No command history.";
     else if(command==="clear"){out.textContent="Q-SHIELD SANDBOX READY\n";return;}
@@ -2259,6 +2300,81 @@ function resetAll(){
 #qshieldParticipantCard h2{color:#39d98a;text-align:center;margin:0 0 8px;}#qshieldParticipantCard p{color:#a8bdb5;text-align:center;margin:0 0 22px;}
 #qshieldParticipantCard label{display:block;margin:14px 0 6px;font-weight:600;}#qshieldParticipantCard input,#qshieldParticipantCard select{width:100%;box-sizing:border-box;background:#07120f;color:#e5f5ed;border:1px solid #34564a;border-radius:8px;padding:12px;font:inherit;}
 #qshieldParticipantCard button{width:100%;margin-top:20px;background:#20a96b;color:white;border:0;border-radius:9px;padding:12px;font-weight:700;cursor:pointer;}#qshieldParticipantCancel{background:transparent!important;border:1px solid #52665e!important;margin-top:8px!important;}#qshieldParticipantError{color:#ff8585;min-height:1.2em;margin-top:8px;text-align:center;}
+
+/* ================= LIGHT THEME ================= */
+
+body.q-light-theme {
+    --bg: #f3f7f5;
+    --panel: #ffffff;
+    --panel2: #e8f1ec;
+    --green: #087b3c;
+    --green2: #119b50;
+    --cyan: #007c91;
+    --yellow: #a66b00;
+    --red: #c62842;
+    --blue: #1769aa;
+    --text: #172b21;
+    --muted: #526b5d;
+    --border: #b9d2c3;
+
+    background: #f3f7f5 !important;
+    color: #172b21 !important;
+}
+
+/* Main website surfaces */
+body.q-light-theme .sidebar,
+body.q-light-theme .page,
+body.q-light-theme .card,
+body.q-light-theme .panel,
+body.q-light-theme .stat-card,
+body.q-light-theme .challenge-card,
+body.q-light-theme .content-card {
+    background: #ffffff !important;
+    color: #172b21 !important;
+    border-color: #b9d2c3 !important;
+}
+
+/* Sidebar */
+body.q-light-theme .sidebar {
+    background: #e5efe9 !important;
+    border-right-color: #b9d2c3 !important;
+}
+
+/* Text */
+body.q-light-theme h1,
+body.q-light-theme h2,
+body.q-light-theme h3,
+body.q-light-theme p,
+body.q-light-theme label,
+body.q-light-theme .profile-name {
+    color: #172b21;
+}
+
+/* Inputs */
+body.q-light-theme input,
+body.q-light-theme textarea,
+body.q-light-theme select {
+    background: #ffffff !important;
+    color: #172b21 !important;
+    border-color: #9bbba7 !important;
+}
+
+/* Buttons */
+body.q-light-theme button {
+    color: #087b3c;
+}
+
+/* Terminal */
+body.q-light-theme #terminalOutput {
+    background: #edf4ef !important;
+    color: #087b3c !important;
+    border-color: #b9d2c3 !important;
+}
+
+/* Remove dark scanline overlay */
+body.q-light-theme:after {
+    background: none;
+}
 </style>
 <div id="qshieldParticipantOverlay" role="dialog" aria-modal="true" aria-labelledby="qshieldParticipantTitle">
  <div id="qshieldParticipantCard"><h2 id="qshieldParticipantTitle">PARTICIPANT REGISTRATION</h2><p>Enter your details to begin this challenge.</p>
